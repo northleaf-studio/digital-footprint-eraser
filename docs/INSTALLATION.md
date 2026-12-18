@@ -22,7 +22,7 @@ The easiest way to use Digital Footprint Eraser is through the hosted version:
 #### Download & Setup
 
 **Method A: Download ZIP**
-1. Go to the [GitHub repository](https://github.com/bharathk2498/digital-footprint-eraser)
+1. Go to the [GitHub repository](https://github.com/northleaf-studio/digital-footprint-eraser)
 2. Click "Code" → "Download ZIP"
 3. Extract the ZIP file to your desired location
 4. Open `index.html` in your web browser

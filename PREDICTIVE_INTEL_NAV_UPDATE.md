@@ -28,6 +28,6 @@ This will add a new cyan-blue gradient button labeled "⚡ Predictive Intel" tha
 **IMPORTANT:** Only change this ONE line. Do not modify any other content in the file.
 
 **Test URL after update:**
-- https://bharathk2498.github.io/digital-footprint-eraser/advanced-security-enhanced.html
+- https://northleaf-studio.github.io/digital-footprint-eraser/advanced-security-enhanced.html
 - Click the new "⚡ Predictive Intel" button
-- Should navigate to: https://bharathk2498.github.io/digital-footprint-eraser/predictive-exposure-intel.html
+- Should navigate to: https://northleaf-studio.github.io/digital-footprint-eraser/predictive-exposure-intel.html

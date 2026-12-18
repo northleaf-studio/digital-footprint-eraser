@@ -120,19 +120,19 @@ Just add a prominent button in the hero section:
 
 ### New Features Hub
 ```
-https://bharathk2498.github.io/digital-footprint-eraser/new-features.html
+https://northleaf-studio.github.io/digital-footprint-eraser/new-features.html
 ```
 
 ### Direct Tool Access
 ```
 Dark Web Monitoring:
-https://bharathk2498.github.io/digital-footprint-eraser/dark-web-monitoring.html
+https://northleaf-studio.github.io/digital-footprint-eraser/dark-web-monitoring.html
 
 Social Media Auditor:
-https://bharathk2498.github.io/digital-footprint-eraser/social-media-auditor.html
+https://northleaf-studio.github.io/digital-footprint-eraser/social-media-auditor.html
 
 AI Deepfake Detection:
-https://bharathk2498.github.io/digital-footprint-eraser/deepfake-detection.html
+https://northleaf-studio.github.io/digital-footprint-eraser/deepfake-detection.html
 ```
 
 ---

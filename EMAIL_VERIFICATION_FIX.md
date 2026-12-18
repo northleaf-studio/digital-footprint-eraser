@@ -14,15 +14,15 @@ The verification email is redirecting to `localhost:3000` instead of your live s
 
 **Site URL:**
 ```
-https://bharathk2498.github.io/digital-footprint-eraser/
+https://northleaf-studio.github.io/digital-footprint-eraser/
 ```
 
 **Redirect URLs (add all of these):**
 ```
-https://bharathk2498.github.io/digital-footprint-eraser/
-https://bharathk2498.github.io/digital-footprint-eraser/**
-https://bharathk2498.github.io/digital-footprint-eraser/index.html
-https://bharathk2498.github.io/digital-footprint-eraser/email-test.html
+https://northleaf-studio.github.io/digital-footprint-eraser/
+https://northleaf-studio.github.io/digital-footprint-eraser/**
+https://northleaf-studio.github.io/digital-footprint-eraser/index.html
+https://northleaf-studio.github.io/digital-footprint-eraser/email-test.html
 ```
 
 **❌ Remove any localhost URLs from redirect URLs**
@@ -73,7 +73,7 @@ The current system is too strict. Users should be able to sign in but with limit
 ### **Test the Fix:**
 
 1. **Update Supabase URLs** (Step 1 above)
-2. **Go to:** https://bharathk2498.github.io/digital-footprint-eraser/email-test.html
+2. **Go to:** https://northleaf-studio.github.io/digital-footprint-eraser/email-test.html
 3. **Create new account** with different email
 4. **Check email** - link should now redirect correctly
 5. **Click verification link** - should work properly
@@ -106,8 +106,8 @@ The current system is too strict. Users should be able to sign in but with limit
 
 1. **Open Supabase Dashboard**
 2. **Go to Authentication → URL Configuration**
-3. **Change Site URL to:** `https://bharathk2498.github.io/digital-footprint-eraser/`
-4. **Add redirect URL:** `https://bharathk2498.github.io/digital-footprint-eraser/**`
+3. **Change Site URL to:** `https://northleaf-studio.github.io/digital-footprint-eraser/`
+4. **Add redirect URL:** `https://northleaf-studio.github.io/digital-footprint-eraser/**`
 5. **Save changes**
 6. **Test immediately**
 

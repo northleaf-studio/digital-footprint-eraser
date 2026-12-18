@@ -485,7 +485,7 @@ async function resetSettings() {
  */
 function openFullApp() {
     chrome.tabs.create({
-        url: 'https://bharathk2498.github.io/digital-footprint-eraser/?source=extension-options'
+        url: 'https://northleaf-studio.github.io/digital-footprint-eraser/?source=extension-options'
     });
 }
 

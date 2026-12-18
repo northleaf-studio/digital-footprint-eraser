@@ -13,7 +13,7 @@ const supabase = window.supabase.createClient(supabaseConfig.url, supabaseConfig
         persistSession: true,
         detectSessionInUrl: true,
         flowType: 'pkce',
-        redirectTo: 'https://bharathk2498.github.io/digital-footprint-eraser/'
+        redirectTo: 'https://northleaf-studio.github.io/digital-footprint-eraser/'
     }
 });
 
@@ -24,7 +24,7 @@ async function signUpUser(email, password) {
             email: email,
             password: password,
             options: {
-                emailRedirectTo: 'https://bharathk2498.github.io/digital-footprint-eraser/',
+                emailRedirectTo: 'https://northleaf-studio.github.io/digital-footprint-eraser/',
                 data: {
                     email_verified: true
                 }
@@ -85,7 +85,7 @@ async function signInUser(email, password) {
                     type: 'signup',
                     email: email,
                     options: {
-                        emailRedirectTo: 'https://bharathk2498.github.io/digital-footprint-eraser/'
+                        emailRedirectTo: 'https://northleaf-studio.github.io/digital-footprint-eraser/'
                     }
                 });
                 

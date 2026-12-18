@@ -12,15 +12,15 @@
 
 **Site URL:**
 ```
-https://bharathk2498.github.io/digital-footprint-eraser/
+https://northleaf-studio.github.io/digital-footprint-eraser/
 ```
 
 **Redirect URLs (Add all of these):**
 ```
-https://bharathk2498.github.io/digital-footprint-eraser/
-https://bharathk2498.github.io/digital-footprint-eraser/index.html
-https://bharathk2498.github.io/digital-footprint-eraser/email-confirmation.html
-https://bharathk2498.github.io/digital-footprint-eraser/**
+https://northleaf-studio.github.io/digital-footprint-eraser/
+https://northleaf-studio.github.io/digital-footprint-eraser/index.html
+https://northleaf-studio.github.io/digital-footprint-eraser/email-confirmation.html
+https://northleaf-studio.github.io/digital-footprint-eraser/**
 http://localhost:3000/**
 ```
 
@@ -96,7 +96,7 @@ http://localhost:3000/**
 ### **Complete Test Flow:**
 
 1. **Clear your browser cache and cookies**
-2. **Go to:** https://bharathk2498.github.io/digital-footprint-eraser/
+2. **Go to:** https://northleaf-studio.github.io/digital-footprint-eraser/
 3. **Click "Create Account"**
 4. **Enter a real email address you can access**
 5. **Click "Create Free Account"**
@@ -121,7 +121,7 @@ http://localhost:3000/**
 Since you already have an account that shows "Email not confirmed":
 
 ### **Option A: Use the Test Page**
-1. **Go to:** https://bharathk2498.github.io/digital-footprint-eraser/email-test.html
+1. **Go to:** https://northleaf-studio.github.io/digital-footprint-eraser/email-test.html
 2. **Enter your email** (bharathk9339@gmail.com)
 3. **Click "Resend Verification Email"**
 4. **Check email and click the new link**
@@ -140,17 +140,17 @@ Since you already have an account that shows "Email not confirmed":
 
 **Email Confirmation Page:**
 ```
-https://bharathk2498.github.io/digital-footprint-eraser/email-confirmation.html
+https://northleaf-studio.github.io/digital-footprint-eraser/email-confirmation.html
 ```
 
 **Email Testing Page:**
 ```
-https://bharathk2498.github.io/digital-footprint-eraser/email-test.html
+https://northleaf-studio.github.io/digital-footprint-eraser/email-test.html
 ```
 
 **Main Site:**
 ```
-https://bharathk2498.github.io/digital-footprint-eraser/
+https://northleaf-studio.github.io/digital-footprint-eraser/
 ```
 
 ### **Check Supabase Dashboard:**

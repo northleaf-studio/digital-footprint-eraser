@@ -177,7 +177,7 @@ This is a **breaking change** - complete redesign with new architecture.
 ## Contributors
 
 ### **Version 2.0.0**
-- **Lead Developer**: [@bharathk2498](https://github.com/bharathk2498)
+- **Lead Developer**: [@northleaf-studio](https://github.com/northleaf-studio)
 - **Design System**: Professional cybersecurity aesthetic
 - **Security Review**: Comprehensive privacy audit
 - **Testing**: Multi-browser and device testing
@@ -199,8 +199,8 @@ Special thanks to the cybersecurity and privacy community for inspiration and be
 - Enterprise reporting
 
 ### **How to Report**
-- **Bugs**: [GitHub Issues](https://github.com/bharathk2498/digital-footprint-eraser/issues)
-- **Features**: [GitHub Discussions](https://github.com/bharathk2498/digital-footprint-eraser/discussions)
+- **Bugs**: [GitHub Issues](https://github.com/northleaf-studio/digital-footprint-eraser/issues)
+- **Features**: [GitHub Discussions](https://github.com/northleaf-studio/digital-footprint-eraser/discussions)
 - **Security**: Private vulnerability reporting
 
 ---
@@ -208,9 +208,9 @@ Special thanks to the cybersecurity and privacy community for inspiration and be
 ## Download Links
 
 ### **Version 2.0.0**
-- **Live Demo**: [https://bharathk2498.github.io/digital-footprint-eraser](https://bharathk2498.github.io/digital-footprint-eraser)
-- **Source Code**: [GitHub Repository](https://github.com/bharathk2498/digital-footprint-eraser)
-- **Release Notes**: [GitHub Releases](https://github.com/bharathk2498/digital-footprint-eraser/releases)
+- **Live Demo**: [https://northleaf-studio.github.io/digital-footprint-eraser](https://northleaf-studio.github.io/digital-footprint-eraser)
+- **Source Code**: [GitHub Repository](https://github.com/northleaf-studio/digital-footprint-eraser)
+- **Release Notes**: [GitHub Releases](https://github.com/northleaf-studio/digital-footprint-eraser/releases)
 
 ---
 

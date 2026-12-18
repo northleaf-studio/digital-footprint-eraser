@@ -7,7 +7,7 @@
 
 ### Getting Started in 3 Steps
 
-1. **Open the Tool**: Visit [Digital Footprint Eraser](https://bharathk2498.github.io/digital-footprint-eraser)
+1. **Open the Tool**: Visit [Digital Footprint Eraser](https://northleaf-studio.github.io/digital-footprint-eraser)
 2. **Choose Your Action**: 
    - Click "Start Free Cleanup" for complete privacy cleanup
    - Click "Scan My Footprint" to analyze your current privacy status
@@ -362,4 +362,4 @@ Each failed category adds one risk factor:
 
 *Remember: Digital privacy is an ongoing process, not a one-time fix. Regular maintenance and staying informed about new threats are key to maintaining your privacy.*
 
-**Need more help?** Visit our [GitHub repository](https://github.com/bharathk2498/digital-footprint-eraser) for additional documentation and community support.
+**Need more help?** Visit our [GitHub repository](https://github.com/northleaf-studio/digital-footprint-eraser) for additional documentation and community support.

@@ -47,7 +47,7 @@ In Supabase Dashboard:
 1. Go to Settings → API
 2. Check "URL Configuration"
 3. Ensure these domains are allowed:
-   - `bharathk2498.github.io`
+   - `northleaf-studio.github.io`
    - `localhost` (for testing)
 
 ### Step 5: Browser Extensions

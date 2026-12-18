@@ -153,7 +153,7 @@ This privacy-first approach applies to all users worldwide, including:
 ## Contact & Transparency
 
 ### Open Source Repository
-- GitHub: [bharathk2498/digital-footprint-eraser](https://github.com/bharathk2498/digital-footprint-eraser)
+- GitHub: [northleaf-studio/digital-footprint-eraser](https://github.com/northleaf-studio/digital-footprint-eraser)
 - Submit privacy concerns or questions via GitHub issues
 - Contribute to privacy improvements
 

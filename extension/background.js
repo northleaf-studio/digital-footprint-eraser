@@ -76,7 +76,7 @@ async function handleInstallation() {
     
     // Open welcome page
     chrome.tabs.create({
-        url: 'https://bharathk2498.github.io/digital-footprint-eraser/?source=extension-install'
+        url: 'https://northleaf-studio.github.io/digital-footprint-eraser/?source=extension-install'
     });
 }
 
@@ -194,7 +194,7 @@ chrome.contextMenus.onClicked.addListener(async (info, tab) => {
             break;
         case 'dfe-open-app':
             chrome.tabs.create({
-                url: 'https://bharathk2498.github.io/digital-footprint-eraser/?source=extension-context'
+                url: 'https://northleaf-studio.github.io/digital-footprint-eraser/?source=extension-context'
             });
             break;
     }
@@ -560,7 +560,7 @@ async function enableEnhancedProtection(tabId) {
 chrome.notifications.onClicked.addListener((notificationId) => {
     if (notificationId === 'welcome') {
         chrome.tabs.create({
-            url: 'https://bharathk2498.github.io/digital-footprint-eraser/?source=extension-welcome'
+            url: 'https://northleaf-studio.github.io/digital-footprint-eraser/?source=extension-welcome'
         });
     }
 });

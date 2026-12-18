@@ -50,7 +50,7 @@ This guide provides step-by-step instructions for deploying your fully functiona
 6. Click "Save"
 ```
 
-**Your site will be live at:** `https://bharathk2498.github.io/digital-footprint-eraser`
+**Your site will be live at:** `https://northleaf-studio.github.io/digital-footprint-eraser`
 
 ---
 
@@ -59,14 +59,14 @@ This guide provides step-by-step instructions for deploying your fully functiona
 **Step 1: Clone and Setup**
 ```bash
 # Clone your repository
-git clone https://github.com/bharathk2498/digital-footprint-eraser.git
+git clone https://github.com/northleaf-studio/digital-footprint-eraser.git
 cd digital-footprint-eraser
 
 # Or create new repository
 mkdir digital-footprint-eraser
 cd digital-footprint-eraser
 git init
-git remote add origin https://github.com/bharathk2498/digital-footprint-eraser.git
+git remote add origin https://github.com/northleaf-studio/digital-footprint-eraser.git
 ```
 
 **Step 2: Add All Files**
@@ -102,7 +102,7 @@ git push origin main
 ```bash
 # Enable via web interface (same as Option 1)
 # Or use GitHub CLI (if installed):
-gh api repos/bharathk2498/digital-footprint-eraser/pages \
+gh api repos/northleaf-studio/digital-footprint-eraser/pages \
   --method POST \
   --field source.branch=main \
   --field source.path=/
@@ -166,7 +166,7 @@ Enforce HTTPS: ✅ Enabled
 # General Settings
 Name: digital-footprint-eraser
 Description: Enterprise-grade digital footprint eraser with functional privacy tools
-Website: https://bharathk2498.github.io/digital-footprint-eraser
+Website: https://northleaf-studio.github.io/digital-footprint-eraser
 Topics: cybersecurity, privacy, digital-footprint, security-tools, web-development
 
 # Features
@@ -184,11 +184,11 @@ Topics: cybersecurity, privacy, digital-footprint, security-tools, web-developme
 ### **Immediate Tests**
 ```bash
 # 1. Site Accessibility
-curl -I https://bharathk2498.github.io/digital-footprint-eraser
+curl -I https://northleaf-studio.github.io/digital-footprint-eraser
 # Should return: HTTP/2 200
 
 # 2. Content Verification
-curl https://bharathk2498.github.io/digital-footprint-eraser | grep "DigitalShield Pro"
+curl https://northleaf-studio.github.io/digital-footprint-eraser | grep "DigitalShield Pro"
 # Should find the title
 
 # 3. Mobile Test
@@ -304,7 +304,7 @@ grep -r "innerHTML\|document.write" index.html
 ### **Support Resources**
 - 📖 [GitHub Pages Documentation](https://docs.github.com/en/pages)
 - 🛠️ [GitHub Actions Guide](https://docs.github.com/en/actions)
-- 🔧 [Repository Issues](https://github.com/bharathk2498/digital-footprint-eraser/issues)
+- 🔧 [Repository Issues](https://github.com/northleaf-studio/digital-footprint-eraser/issues)
 
 ---
 
@@ -323,7 +323,7 @@ grep -r "innerHTML\|document.write" index.html
 <meta property="og:title" content="DigitalShield Pro - Digital Footprint Eraser">
 <meta property="og:description" content="Enterprise-grade privacy protection with functional tools">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://bharathk2498.github.io/digital-footprint-eraser">
+<meta property="og:url" content="https://northleaf-studio.github.io/digital-footprint-eraser">
 ```
 
 ### **Analytics Setup** (Optional)

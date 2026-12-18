@@ -113,7 +113,7 @@
 
 ```bash
 # 1. Clone the repository
-git clone https://github.com/bharathk2498/digital-footprint-eraser.git
+git clone https://github.com/northleaf-studio/digital-footprint-eraser.git
 cd digital-footprint-eraser
 
 # 2. Verify deployment readiness
@@ -211,7 +211,7 @@ kubectl apply -f k8s-deployment/
    ```
 
 2. **Live Demo Access**
-   - Visit: `https://bharathk2498.github.io/digital-footprint-eraser/`
+   - Visit: `https://northleaf-studio.github.io/digital-footprint-eraser/`
    - Test free tools for immediate value demonstration
    - Review executive analytics dashboard
 
@@ -335,8 +335,8 @@ kubectl apply -f k8s-deployment/
 
 *© 2025 Digital Footprint Eraser. Military-grade privacy protection for executive leadership and cybersecurity professionals.*
 
-**Repository**: [https://github.com/bharathk2498/digital-footprint-eraser](https://github.com/bharathk2498/digital-footprint-eraser)
+**Repository**: [https://github.com/northleaf-studio/digital-footprint-eraser](https://github.com/northleaf-studio/digital-footprint-eraser)
 
-**Live Demo**: [https://bharathk2498.github.io/digital-footprint-eraser/](https://bharathk2498.github.io/digital-footprint-eraser/)
+**Live Demo**: [https://northleaf-studio.github.io/digital-footprint-eraser/](https://northleaf-studio.github.io/digital-footprint-eraser/)
 
 **Classification**: Open Source - Enterprise Ready - Production Deployment Verified

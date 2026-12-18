@@ -147,9 +147,9 @@
 After deployment, features will be accessible at:
 
 ```
-https://bharathk2498.github.io/digital-footprint-eraser/dark-web-monitoring.html
-https://bharathk2498.github.io/digital-footprint-eraser/social-media-auditor.html
-https://bharathk2498.github.io/digital-footprint-eraser/deepfake-detection.html
+https://northleaf-studio.github.io/digital-footprint-eraser/dark-web-monitoring.html
+https://northleaf-studio.github.io/digital-footprint-eraser/social-media-auditor.html
+https://northleaf-studio.github.io/digital-footprint-eraser/deepfake-detection.html
 ```
 
 ---

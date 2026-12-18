@@ -92,7 +92,7 @@ class DigitalFootprintDB {
                         user_type: metadata.userType || 'INDIVIDUAL',
                         ...metadata
                     },
-                    emailRedirectTo: 'https://bharathk2498.github.io/digital-footprint-eraser/email-confirmation.html'
+                    emailRedirectTo: 'https://northleaf-studio.github.io/digital-footprint-eraser/email-confirmation.html'
                 }
             });
             
@@ -228,7 +228,7 @@ class DigitalFootprintDB {
                 type: 'signup',
                 email: targetEmail,
                 options: {
-                    emailRedirectTo: 'https://bharathk2498.github.io/digital-footprint-eraser/email-confirmation.html'
+                    emailRedirectTo: 'https://northleaf-studio.github.io/digital-footprint-eraser/email-confirmation.html'
                 }
             });
 
@@ -1023,7 +1023,7 @@ window.DigitalFootprintUtils = {
     async resetPassword(email) {
         try {
             const { error } = await window.dfDB.supabase.auth.resetPasswordForEmail(email, {
-                redirectTo: 'https://bharathk2498.github.io/digital-footprint-eraser/email-confirmation.html'
+                redirectTo: 'https://northleaf-studio.github.io/digital-footprint-eraser/email-confirmation.html'
             });
             if (error) throw error;
             

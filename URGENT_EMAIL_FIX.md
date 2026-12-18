@@ -17,14 +17,14 @@
 
 **Site URL (replace any existing):**
 ```
-https://bharathk2498.github.io/digital-footprint-eraser/
+https://northleaf-studio.github.io/digital-footprint-eraser/
 ```
 
 **Redirect URLs (replace all existing with these):**
 ```
-https://bharathk2498.github.io/digital-footprint-eraser/
-https://bharathk2498.github.io/digital-footprint-eraser/auth.html
-https://bharathk2498.github.io/digital-footprint-eraser/**
+https://northleaf-studio.github.io/digital-footprint-eraser/
+https://northleaf-studio.github.io/digital-footprint-eraser/auth.html
+https://northleaf-studio.github.io/digital-footprint-eraser/**
 ```
 
 **❌ REMOVE any localhost URLs:**
@@ -42,7 +42,7 @@ https://bharathk2498.github.io/digital-footprint-eraser/**
 ### **For Your Current Account (bharathk9339@gmail.com):**
 
 **Option A: Request New Verification**
-1. Go to: https://bharathk2498.github.io/digital-footprint-eraser/
+1. Go to: https://northleaf-studio.github.io/digital-footprint-eraser/
 2. Try to sign in with your email
 3. When you get "Email not confirmed" error, close it
 4. Click "Create Account" instead
@@ -50,7 +50,7 @@ https://bharathk2498.github.io/digital-footprint-eraser/**
 6. Request resend verification email
 
 **Option B: Test with New Email**
-1. Go to: https://bharathk2498.github.io/digital-footprint-eraser/email-test.html
+1. Go to: https://northleaf-studio.github.io/digital-footprint-eraser/email-test.html
 2. Use a different email address
 3. Create test account
 4. Check email - link should now point to your GitHub site
@@ -61,7 +61,7 @@ https://bharathk2498.github.io/digital-footprint-eraser/**
 
 1. **Email verification link will point to:**
    ```
-   https://bharathk2498.github.io/digital-footprint-eraser/auth.html?access_token=...
+   https://northleaf-studio.github.io/digital-footprint-eraser/auth.html?access_token=...
    ```
    **NOT:** `localhost:3000`
 
@@ -76,7 +76,7 @@ https://bharathk2498.github.io/digital-footprint-eraser/**
 ## **🔍 Quick Verification**
 
 **After making the URL changes:**
-1. Check that Site URL = `https://bharathk2498.github.io/digital-footprint-eraser/`
+1. Check that Site URL = `https://northleaf-studio.github.io/digital-footprint-eraser/`
 2. Check that NO localhost URLs are in Redirect URLs
 3. Request new verification email
 4. Email link should point to your GitHub domain
@@ -102,7 +102,7 @@ https://bharathk2498.github.io/digital-footprint-eraser/**
 ## **🎯 Expected Result**
 
 **Before fix:** `localhost:3000/#access_token=...` ❌
-**After fix:** `bharathk2498.github.io/digital-footprint-eraser/auth.html?access_token=...` ✅
+**After fix:** `northleaf-studio.github.io/digital-footprint-eraser/auth.html?access_token=...` ✅
 
 **This will completely fix your email verification system!** 🛡️
 

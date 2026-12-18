@@ -59,18 +59,18 @@
   "author": {
     "name": "Bharath Kumar Byru",
     "email": "bharathk9339@gmail.com",
-    "url": "https://github.com/bharathk2498"
+    "url": "https://github.com/northleaf-studio"
   },
   "license": "SEE LICENSE IN LICENSE-ENTERPRISE.md",
   "repository": {
     "type": "git",
-    "url": "https://github.com/bharathk2498/digital-footprint-eraser.git"
+    "url": "https://github.com/northleaf-studio/digital-footprint-eraser.git"
   },
   "bugs": {
-    "url": "https://github.com/bharathk2498/digital-footprint-eraser/issues",
+    "url": "https://github.com/northleaf-studio/digital-footprint-eraser/issues",
     "email": "security@digital-footprint-eraser.com"
   },
-  "homepage": "https://bharathk2498.github.io/digital-footprint-eraser",
+  "homepage": "https://northleaf-studio.github.io/digital-footprint-eraser",
   "engines": {
     "node": ">=18.0.0",
     "npm": ">=9.0.0"

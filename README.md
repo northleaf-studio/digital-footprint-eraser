@@ -78,7 +78,7 @@
 ### Quick Start (Development)
 ```bash
 # Clone the repository
-git clone https://github.com/bharathk2498/digital-footprint-eraser.git
+git clone https://github.com/northleaf-studio/digital-footprint-eraser.git
 cd digital-footprint-eraser
 
 # Serve locally (Python)
@@ -91,7 +91,7 @@ npx serve .
 ```
 
 ### Live Demo
-Visit the new features: https://bharathk2498.github.io/digital-footprint-eraser/new-features.html
+Visit the new features: https://northleaf-studio.github.io/digital-footprint-eraser/new-features.html
 
 ### Production Deployment
 
