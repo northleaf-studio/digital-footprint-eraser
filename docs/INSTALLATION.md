@@ -1,5 +1,7 @@
 # 🚀 Installation Guide
 
+> **Status note:** This document describes plans and design ideas. It is not a description of what the code does today, and figures, certifications or compliance claims in it are not verified. See README.md for what currently works.
+
 ## Quick Start Options
 
 ### Option 1: Use Online (Recommended)

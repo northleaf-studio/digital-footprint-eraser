@@ -962,22 +962,27 @@ window.DigitalFootprintUtils = {
                 if (!result.success && result.needsVerification) {
                     messageDiv.style.background = 'rgba(245, 158, 11, 0.1)';
                     messageDiv.style.color = '#F59E0B';
-                    messageDiv.innerHTML = `
-                        ⚠️ ${result.error}<br><br>
-                        ${result.message}<br><br>
-                        <button onclick="window.dfDB.resendVerificationEmail('${result.email}').then(res => {
-                            if(res.success) alert('✅ ' + res.message);
+                    // Built with DOM methods so an email address or error text can never run as code.
+                    messageDiv.innerHTML = '';
+                    const errorLine = document.createElement('div');
+                    errorLine.textContent = '⚠️ ' + (result.error || '');
+                    const infoLine = document.createElement('div');
+                    infoLine.style.margin = '0.75rem 0';
+                    infoLine.textContent = result.message || '';
+                    const resendBtn = document.createElement('button');
+                    resendBtn.type = 'button';
+                    resendBtn.textContent = '📧 Resend Verification Email';
+                    resendBtn.style.cssText = 'background: linear-gradient(45deg, #F59E0B, #D97706); color: white; border: none; padding: 0.5rem 1rem; border-radius: 4px; cursor: pointer; font-weight: 600;';
+                    const verifyEmail = result.email;
+                    resendBtn.addEventListener('click', () => {
+                        window.dfDB.resendVerificationEmail(verifyEmail).then(res => {
+                            if (res.success) alert('✅ ' + res.message);
                             else alert('❌ ' + res.error);
-                        })" style="
-                            background: linear-gradient(45deg, #F59E0B, #D97706);
-                            color: white;
-                            border: none;
-                            padding: 0.5rem 1rem;
-                            border-radius: 4px;
-                            cursor: pointer;
-                            font-weight: 600;
-                        ">📧 Resend Verification Email</button>
-                    `;
+                        });
+                    });
+                    messageDiv.appendChild(errorLine);
+                    messageDiv.appendChild(infoLine);
+                    messageDiv.appendChild(resendBtn);
                     return;
                 }
             } else {
@@ -996,7 +1001,7 @@ window.DigitalFootprintUtils = {
                 // Show success message
                 messageDiv.style.background = 'rgba(16, 185, 129, 0.1)';
                 messageDiv.style.color = '#10B981';
-                messageDiv.innerHTML = `✅ ${result.message || 'Success!'}`;
+                messageDiv.textContent = '✅ ' + (result.message || 'Success!');
                 
                 // Close modal after delay
                 setTimeout(() => {
@@ -1015,7 +1020,7 @@ window.DigitalFootprintUtils = {
             // Show error message
             messageDiv.style.background = 'rgba(239, 68, 68, 0.1)';
             messageDiv.style.color = '#EF4444';
-            messageDiv.innerHTML = `❌ ${error.message}`;
+            messageDiv.textContent = '❌ ' + error.message;
         }
     },
 

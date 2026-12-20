@@ -1,8 +1,10 @@
 # 🔌 Digital Footprint Eraser API Reference
 
+> **Status note:** This document describes plans and design ideas. It is not a description of what the code does today, and figures, certifications or compliance claims in it are not verified. See README.md for what currently works.
+
 ## 🚀 Enterprise API Overview
 
-The Digital Footprint Eraser API provides programmatic access to military-grade privacy protection, AI-powered threat detection, and quantum-level security operations. Built for cybersecurity professionals and enterprise integrations.
+The Digital Footprint Eraser API provides programmatic access to privacy protection, AI-powered threat detection, and security operations. Built for cybersecurity professionals and enterprise integrations.
 
 ### Base URL
 ```
@@ -63,7 +65,7 @@ Leverage our neural network models for advanced threat detection with 99.9% accu
       "future_threats": 12,
       "risk_trajectory": "declining",
       "ai_recommendations": [
-        "Enable quantum-level monitoring",
+        "Enable monitoring",
         "Activate predictive defense protocols",
         "Schedule AI behavioral analysis"
       ]
@@ -127,7 +129,7 @@ Advanced neural network analysis for family protection and enterprise security.
 ## ⚛️ Quantum Defense API
 
 ### Post-Quantum Cryptography Services
-Future-proof your security with quantum-resistant algorithms.
+Future-proof your security with algorithms.
 
 #### POST `/quantum/encrypt`
 ```javascript
@@ -247,7 +249,7 @@ Future-proof your security with quantum-resistant algorithms.
       "status": "compliant",
       "ai_recommendations": [
         "Enhance data subject rights automation",
-        "Implement quantum-safe consent management"
+        "Implement consent management"
       ]
     },
     "HIPAA": {
@@ -428,7 +430,7 @@ Future-proof your security with quantum-resistant algorithms.
 ## 🔐 Security & Rate Limits
 
 ### API Security Features
-- **Quantum-Safe Authentication** - Post-quantum cryptographic signatures
+- **Authentication** - Post-quantum cryptographic signatures
 - **Zero-Trust Architecture** - Continuous verification and risk assessment
 - **AI-Powered Anomaly Detection** - ML-based API abuse prevention
 - **Real-Time Threat Intelligence** - Dynamic security posture adjustment
@@ -571,6 +573,6 @@ child_protection = dfe.family.protect_child(
 
 ---
 
-**Enterprise API designed for cybersecurity professionals who demand quantum-level security and AI-powered threat intelligence.**
+**Enterprise API designed for cybersecurity professionals who demand security and AI-powered threat intelligence.**
 
-*© 2025 Digital Footprint Eraser API. Military-grade privacy protection through advanced APIs.*
+*© 2025 Digital Footprint Eraser API.*

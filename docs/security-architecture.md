@@ -1,13 +1,15 @@
 # 🏗️ Security Architecture - Digital Footprint Eraser
 
+> **Status note:** This document describes plans and design ideas. It is not a description of what the code does today, and figures, certifications or compliance claims in it are not verified. See README.md for what currently works.
+
 ## 🎯 Executive Security Summary
 
-The Digital Footprint Eraser employs a **Defense-in-Depth** architecture with **Zero-Trust principles**, **AI-powered behavioral analysis**, and **post-quantum cryptography** to provide military-grade privacy protection. Designed for executives, cybersecurity professionals, and organizations requiring the highest level of digital footprint elimination.
+The Digital Footprint Eraser employs a **Defense-in-Depth** architecture with **Zero-Trust principles**, **AI-powered behavioral analysis**, and **post-quantum cryptography** to provide privacy protection. Designed for executives, cybersecurity professionals, and organizations requiring the highest level of digital footprint elimination.
 
 ### Core Security Principles
 
 1. **Zero Trust Architecture** - Never trust, always verify
-2. **Quantum-Resistant Security** - Future-proof against quantum computing threats
+2. **Security** - Future-proof against quantum computing threats
 3. **AI-Enhanced Defense** - Machine learning-powered threat detection
 4. **Privacy by Design** - Built-in privacy protection at every layer
 5. **Defense in Depth** - Multiple overlapping security controls
@@ -26,7 +28,7 @@ The Digital Footprint Eraser employs a **Defense-in-Depth** architecture with **
 │                     SECURITY GATEWAY LAYER                     │
 │  ┌─────────────────────────────────────────────────────────────┐ │
 │  │         WAF + DDoS Protection + Rate Limiting              │ │
-│  │  • OWASP Top 10 Protection  • Quantum-Safe TLS 1.3       │ │
+│  │  • OWASP Top 10 Protection  • TLS 1.3       │ │
 │  │  • AI-Powered Anomaly Det.  • Certificate Pinning        │ │
 │  └─────────────────────────────────────────────────────────────┘ │
 ├─────────────────────────────────────────────────────────────────┤
@@ -58,7 +60,7 @@ The Digital Footprint Eraser employs a **Defense-in-Depth** architecture with **
 │  ┌─────────────────────────────────────────────────────────────┐ │
 │  │  Data Classification • Encryption at Rest • Key Management │ │
 │  │  • Personal Data Detection    • Automated Data Governance │ │
-│  │  • Quantum-Safe Storage       • Perfect Forward Secrecy   │ │
+│  │  • Storage       • Perfect Forward Secrecy   │ │
 │  └─────────────────────────────────────────────────────────────┘ │
 ├─────────────────────────────────────────────────────────────────┤
 │                      COMPLIANCE & AUDIT LAYER                  │
@@ -80,7 +82,7 @@ The Digital Footprint Eraser employs a **Defense-in-Depth** architecture with **
 Threat: Nation-state actors, corporate espionage
 Mitigation:
   - AI-powered behavioral anomaly detection
-  - Quantum-resistant encryption
+  - encryption
   - Zero-trust micro-segmentation
   - Real-time threat intelligence correlation
 ```
@@ -295,7 +297,7 @@ private:
     
 public:
     bool initialize() {
-        // Generate quantum-safe key pair
+        // Generate key pair
         if (crypto_kem_keypair(keypair.public_key, keypair.private_key) != 0) {
             return false;
         }
@@ -350,7 +352,7 @@ public:
 };
 ```
 
-### Quantum-Resistant Protocol Stack
+### Protocol Stack
 
 ```javascript
 class QuantumSecureProtocol {
@@ -368,7 +370,7 @@ class QuantumSecureProtocol {
   }
   
   async establishQuantumSecureConnection(remoteEndpoint) {
-    // 1. Quantum-safe key exchange
+    // 1. key exchange
     const kemResult = await this.performQuantumKEM(remoteEndpoint);
     
     // 2. Post-quantum digital signature verification
@@ -587,7 +589,7 @@ class SecurityMonitoringEngine {
   }
   
   async initiateLockdown(event) {
-    // Quantum-level emergency protocols
+    // emergency protocols
     await this.quantumMonitor.activateEmergencyProtocols();
     
     // AI-powered threat isolation
@@ -834,12 +836,12 @@ class ThreatIntelligenceEngine:
 
 ### Planned Certifications (2025-2026)
 - **FIPS 140-3 Level 3** - Cryptographic module validation
-- **Quantum-Safe Cryptography Certificate** - Post-quantum readiness
+- **Cryptography Certificate** - Post-quantum readiness
 - **AI Security Standard ISO/IEC 23053** - AI system security
 - **Family Safety Certification** - Child online protection standard
 
 ---
 
-**This security architecture represents the pinnacle of privacy protection technology, designed for executives who demand quantum-level security and AI-powered threat intelligence.**
+**This security architecture represents the pinnacle of privacy protection technology, designed for executives who demand security and AI-powered threat intelligence.**
 
-*© 2025 Digital Footprint Eraser. Military-grade security architecture for executive privacy protection.*
+*© 2025 Digital Footprint Eraser.*

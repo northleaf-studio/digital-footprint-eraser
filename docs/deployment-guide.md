@@ -1,12 +1,14 @@
 # 🚀 Enterprise Deployment Guide - Digital Footprint Eraser
 
+> **Status note:** This document describes plans and design ideas. It is not a description of what the code does today, and figures, certifications or compliance claims in it are not verified. See README.md for what currently works.
+
 ## 🎯 Executive Deployment Overview
 
-This guide provides comprehensive deployment instructions for cybersecurity professionals implementing the Digital Footprint Eraser in enterprise environments. Includes security hardening, compliance configuration, and operational procedures for military-grade privacy protection.
+This guide provides comprehensive deployment instructions for cybersecurity professionals implementing the Digital Footprint Eraser in enterprise environments. Includes security hardening, compliance configuration, and operational procedures for privacy protection.
 
 ### 🏢 Deployment Architecture Options
 
-1. **Cloud-Native Deployment** - AWS/Azure/GCP with quantum-safe configurations
+1. **Cloud-Native Deployment** - AWS/Azure/GCP with configurations
 2. **Hybrid Cloud** - On-premises critical components with cloud AI services
 3. **Air-Gapped Enterprise** - Complete on-premises deployment for maximum security
 4. **Multi-Cloud** - Distributed deployment across multiple cloud providers
@@ -74,10 +76,10 @@ check_crypto_requirements() {
     openssl_version=$(openssl version | awk '{print $2}')
     echo "✅ OpenSSL Version: $openssl_version"
     
-    # Check for quantum-safe algorithms support
+    # Check for algorithms support
     if ! openssl list -cipher | grep -q "KYBER"; then
         echo "⚠️  Warning: Post-quantum algorithms not detected"
-        echo "   Consider upgrading to quantum-safe OpenSSL build"
+        echo "   Consider upgrading to OpenSSL build"
     fi
 }
 
@@ -112,7 +114,7 @@ check_container_security
 echo "🎉 Security hardening checklist completed successfully!"
 ```
 
-### Quantum-Safe TLS Configuration
+### TLS Configuration
 
 ```nginx
 # /etc/nginx/sites-available/digital-footprint-eraser-quantum
@@ -126,7 +128,7 @@ server {
     ssl_ciphers 'TLS_AES_256_GCM_SHA384:TLS_CHACHA20_POLY1305_SHA256:TLS_AES_128_GCM_SHA256';
     ssl_prefer_server_ciphers off;
     
-    # Quantum-Safe Certificate Chain
+    # Certificate Chain
     ssl_certificate /etc/ssl/certs/dfe-quantum-safe.crt;
     ssl_certificate_key /etc/ssl/private/dfe-quantum-safe.key;
     
@@ -141,7 +143,7 @@ server {
     
     # Quantum Key Distribution Headers (Future Implementation)
     add_header X-Quantum-Key-Distribution "enabled" always;
-    add_header X-Post-Quantum-Ready "CRYSTALS-Kyber-1024" always;
+    add_header X-Post-"CRYSTALS-Kyber-1024" always;
     
     # Advanced Security Configuration
     ssl_stapling on;
@@ -229,7 +231,7 @@ Parameters:
     AllowedValues: [production, staging, development]
   
   QuantumReadyInstance:
-    Description: Instance type with quantum-safe capabilities
+    Description: Instance type with capabilities
     Type: String
     Default: m6i.2xlarge
     AllowedValues: [m6i.xlarge, m6i.2xlarge, m6i.4xlarge, c6i.2xlarge]
@@ -336,11 +338,11 @@ Resources:
         - Key: Name
           Value: !Sub '${EnvironmentName}-database-sg'
   
-  # KMS Key for quantum-safe encryption
+  # KMS Key for encryption
   QuantumSafeKMSKey:
     Type: AWS::KMS::Key
     Properties:
-      Description: 'Quantum-safe encryption key for Digital Footprint Eraser'
+      Description: 'encryption key for Digital Footprint Eraser'
       KeyPolicy:
         Statement:
           - Sid: Enable root permissions
@@ -532,7 +534,7 @@ Outputs:
       Name: !Sub '${EnvironmentName}-dfe-alb-dns'
   
   QuantumKeyId:
-    Description: KMS Key ID for quantum-safe encryption
+    Description: KMS Key ID for encryption
     Value: !Ref QuantumSafeKMSKey
     Export:
       Name: !Sub '${EnvironmentName}-dfe-quantum-key-id'
@@ -1457,11 +1459,11 @@ This comprehensive deployment guide provides enterprise cybersecurity teams with
 - **Multi-Cloud Support** - AWS, Azure, GCP, and hybrid deployments
 - **Container Orchestration** - Kubernetes with advanced security policies
 - **Zero-Trust Architecture** - Micro-segmentation and continuous verification
-- **Quantum-Safe Deployment** - Post-quantum cryptography integration
+- **Deployment** - Post-quantum cryptography integration
 - **AI-Enhanced Security** - Machine learning-powered threat detection
 
 ### 🔐 Security Features
-- **Military-Grade Hardening** - FISMA High, ISO 27001, SOC 2 Type II
+- **Hardening** - FISMA High, ISO 27001, SOC 2 Type II
 - **Comprehensive Monitoring** - Real-time threat detection and response
 - **Automated Compliance** - 52+ regulatory frameworks supported
 - **Family Protection** - Specialized AI for child and senior safety
@@ -1473,8 +1475,8 @@ This comprehensive deployment guide provides enterprise cybersecurity teams with
 - **Compliance Reporting** - Executive-level compliance dashboards
 - **Performance Optimization** - Auto-scaling and resource management
 
-**This deployment guide represents the pinnacle of enterprise privacy protection deployment, designed for organizations that demand quantum-level security and AI-powered threat intelligence.**
+**This deployment guide represents the pinnacle of enterprise privacy protection deployment, designed for organizations that demand security and AI-powered threat intelligence.**
 
 ---
 
-*© 2025 Digital Footprint Eraser. Enterprise deployment guide for military-grade privacy protection.*
+*© 2025 Digital Footprint Eraser. Enterprise deployment guide for privacy protection.*

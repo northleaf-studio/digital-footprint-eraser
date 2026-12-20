@@ -1,5 +1,8 @@
 # Enterprise License Agreement
-## Digital Footprint Eraser - Military-Grade Privacy Protection
+
+> **Status note:** This document describes plans and design ideas. It is not a description of what the code does today, and figures, certifications or compliance claims in it are not verified. See README.md for what currently works.
+
+## Digital Footprint Eraser - Privacy Protection
 
 **IMPORTANT**: This software is licensed for enterprise and professional use only. By using this software, you agree to the terms and conditions outlined below.
 
@@ -16,9 +19,9 @@
 
 This enterprise license grants access to:
 
-- ✅ **Core Privacy Protection** - Military-grade digital footprint elimination
+- ✅ **Core Privacy Protection** - digital footprint elimination
 - ✅ **AI Threat Intelligence** - Neural network-powered threat detection (99.9% accuracy)
-- ✅ **Quantum Defense Systems** - Post-quantum cryptography and quantum-safe protocols
+- ✅ **Quantum Defense Systems** - Post-quantum cryptography and protocols
 - ✅ **Family Protection AI** - Advanced child safety and senior scam protection
 - ✅ **Enterprise Zero-Trust** - Organization-wide privacy management
 - ✅ **Compliance Automation** - 52+ regulatory frameworks (GDPR, HIPAA, SOX, FISMA)
@@ -128,7 +131,7 @@ The Software maintains the following certifications:
 - FISMA High compliance
 - Air-gapped deployment options
 - Classified environment support
-- Quantum-safe government protocols
+- government protocols
 
 ### Payment Terms
 - **Annual Payment**: Required for enterprise licenses
@@ -260,4 +263,4 @@ By downloading, installing, or using the Digital Footprint Eraser Enterprise Edi
 
 *This license agreement represents a legally binding contract for enterprise-grade privacy protection software. All terms are subject to applicable local, state, federal, and international laws.*
 
-**© 2025 Digital Footprint Eraser LLC. All rights reserved.**
+**© 2025 Northleaf Studio. All rights reserved.**

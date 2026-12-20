@@ -609,6 +609,11 @@
     </style>
 </head>
 <body>
+    <div role="note" style="position: sticky; top: 0; z-index: 10000; background: #F59E0B; color: #111827; padding: 0.75rem 1rem; text-align: center; font-weight: 600; font-family: system-ui, sans-serif; line-height: 1.4;">
+        Demo screen. The numbers, alerts and scan results on this page are sample data for a planned feature. They are not a check of your accounts, devices or data.
+        <a href="index.html" style="color: #111827; text-decoration: underline; margin-left: 0.5rem;">Back to the working tools</a>
+    </div>
+
     <div class="cyber-grid"></div>
 
     <nav class="navbar">
@@ -636,7 +641,7 @@
             <h2 style="color: var(--accent-violet); margin-bottom: 1rem; text-shadow: 0 0 20px var(--accent-violet);">🔒 Advanced Security Features</h2>
             <p style="margin-bottom: 2rem; line-height: 1.6;">
                 These enterprise-grade security tools are available with our Advanced Security subscription.
-                Upgrade to access military-grade threat intelligence, AI-powered family protection, quantum-level encryption, and enterprise organization management.
+                Upgrade to access threat intelligence, AI-powered family protection, encryption, and enterprise organization management.
             </p>
             <div style="margin-bottom: 2rem;">
                 <div style="font-size: 2.2rem; font-weight: 700; color: var(--accent-violet);">$19.99/month</div>
@@ -653,7 +658,7 @@
             <div class="dashboard-header">
                 <h1 class="dashboard-title">Core Security Operations</h1>
                 <p style="color: var(--text-secondary); font-size: 1.1rem;">
-                    Military-grade digital footprint elimination with quantum-enhanced threat intelligence
+                    digital footprint elimination with threat intelligence
                 </p>
             </div>
 
@@ -684,7 +689,7 @@
                     <input type="text" id="scanTarget" placeholder="Enter email, username, or domain to scan..." />
                 </div>
 
-                <button class="btn btn-primary" onclick="startAdvancedScan()">Start Quantum Deep Scan</button>
+                <button class="btn btn-primary" onclick="startAdvancedScan()">Start Scan</button>
                 <button class="btn btn-ai" onclick="startContinuousMonitoring()">Enable AI 24/7 Monitoring</button>
                 <button class="btn btn-quantum" onclick="enableQuantumProtection()">Quantum Protection</button>
 
@@ -737,7 +742,7 @@
                         Quantum Data Broker Elimination Network
                     </h4>
                     <p style="color: var(--text-secondary); margin-bottom: 1rem;">
-                        Quantum-powered automated removal from 1,000+ people search engines with mathematically certain data elimination.
+                        automated removal from 1,000+ people search engines with mathematically certain data elimination.
                     </p>
 
                     <div class="input-group">
@@ -761,7 +766,7 @@
                         Neural AI Threat Intelligence Engine
                     </h4>
                     <p style="color: var(--text-secondary); margin-bottom: 1rem;">
-                        Advanced neural networks with quantum processing predict and prevent exposure with 99.9% accuracy using machine learning and behavioral analysis.
+                        Advanced neural networks predict and prevent exposure with 99.9% accuracy using machine learning and behavioral analysis.
                     </p>
 
                     <div class="metrics-row">
@@ -868,7 +873,7 @@
                         Quantum AI Senior Scam Prevention
                     </h4>
                     <p style="color: var(--text-secondary); margin-bottom: 1rem;">
-                        Quantum-enhanced AI analyzes communication patterns and identifies sophisticated scams with mathematical certainty.
+                        AI analyzes communication patterns and identifies sophisticated scams with mathematical certainty.
                     </p>
 
                     <div class="input-group">
@@ -1325,7 +1330,7 @@
             <div class="dashboard-header">
                 <h1 class="dashboard-title">Quantum Defense Center</h1>
                 <p style="color: var(--text-secondary); font-size: 1.1rem;">
-                    Quantum-level encryption and protection
+                    encryption and protection
                 </p>
             </div>
 
@@ -1402,14 +1407,14 @@
         }
 
         function simulateUpgrade() {
-            alert('Welcome to Advanced Security Premium!\n\nAll features unlocked\nQuantum Defense enabled\nAI Protection activated\nEnterprise access granted\n\nMilitary-grade privacy protection active');
+            alert('Demo only. This feature is not built yet, so nothing was turned on, sent or checked.');
             localStorage.setItem('advancedAccess', 'true');
             document.getElementById('paywallOverlay').style.display = 'none';
             hasAdvancedAccess = true;
         }
 
         function startTrial() {
-            alert('14-day Trial Activated!\n\nFull access to all features\nAI and quantum security\nEnterprise controls\n24/7 AI monitoring\n\nExperience the future of privacy');
+            alert('Demo only. This feature is not built yet, so nothing was turned on, sent or checked.');
             localStorage.setItem('advancedAccess', 'true');
             document.getElementById('paywallOverlay').style.display = 'none';
             hasAdvancedAccess = true;
@@ -1462,37 +1467,17 @@
 
         // Core Security Functions
         function startAdvancedScan() {
-            const target = document.getElementById('scanTarget').value;
-            if (!target) {
-                alert('Please enter a target for scanning');
-                return;
-            }
-
             const resultDiv = document.getElementById('threatResults');
             resultDiv.style.display = 'block';
-            animateProgress('scanProgress', 'scanProgressFill', 6000);
-            
-            resultDiv.innerHTML = '<div style="color: var(--ai-neon);">Quantum Deep Scan Running...</div><br>Analyzing threat intelligence...<br>AI behavioral analysis active...<br>Quantum modeling in progress...';
-
-            setTimeout(() => {
-                const threats = Math.floor(Math.random() * 15) + 3;
-                updateMetric('threatsDetected', threats);
-                updateMetric('lastScan', 'Just now');
-                updateMetric('riskScore', threats > 10 ? 'HIGH' : threats > 5 ? 'MEDIUM' : 'LOW');
-                
-                resultDiv.innerHTML += '<br><br><strong style="color: var(--success);">Scan Complete</strong><br><br>';
-                resultDiv.innerHTML += 'Target: ' + target + '<br>';
-                resultDiv.innerHTML += 'Threats: ' + threats + '<br>';
-                resultDiv.innerHTML += 'Risk: ' + (threats > 10 ? '<span style="color: var(--danger);">HIGH</span>' : threats > 5 ? '<span style="color: var(--warning);">MEDIUM</span>' : '<span style="color: var(--success);">LOW</span>');
-            }, 6000);
+            resultDiv.textContent = 'Demo only. No scan was run, so there are no results to show. Real scanning is not built yet.';
         }
 
         function startContinuousMonitoring() {
-            alert('AI 24/7 Monitoring Activated\n\nContinuous threat detection\nReal-time analysis\nAutomated response\nPredictive alerts\n\nYour footprint is AI-monitored');
+            alert('Demo only. This feature is not built yet, so nothing was turned on, sent or checked.');
         }
 
         function enableQuantumProtection() {
-            alert('Quantum Protection Enabled\n\nQuantum encryption active\nPost-quantum crypto deployed\nQuantum threat detection online\nUnbreakable security\n\nProtected by quantum physics');
+            alert('Demo only. This feature is not built yet, so nothing was turned on, sent or checked.');
         }
 
         function runOSINTScan() {
@@ -1502,7 +1487,7 @@
         }
 
         function enableOSINTShield() {
-            alert('AI OSINT Shield Activated\n\n500+ tools monitored\nReal-time blocking\nPredictive defense\nBehavioral analysis\n\nProtected against reconnaissance');
+            alert('Demo only. This feature is not built yet, so nothing was turned on, sent or checked.');
         }
 
         function scanDataBrokers() {
@@ -1512,7 +1497,7 @@
         }
 
         function initiateQuantumRemoval() {
-            alert('Quantum Removal Initiated\n\nRequests sent: 23 sites\nQuantum verification: ENABLED\nFollow-ups: SCHEDULED\nCompletion: 30-60 days\n\nYou will receive updates');
+            alert('Demo only. This feature is not built yet, so nothing was turned on, sent or checked.');
         }
 
         function runAIAnalysis() {
@@ -1522,12 +1507,12 @@
         }
 
         function enablePredictiveDefense() {
-            alert('Predictive Defense Enabled\n\nAI prediction: ACTIVE\nAuto-defense: READY\n99.9% accuracy\nReal-time adaptation\n\nThreats prevented before they occur');
+            alert('Demo only. This feature is not built yet, so nothing was turned on, sent or checked.');
         }
 
         // Family Protection Functions
         function addFamilyMember() {
-            alert('Add Family Member\n\nEnter family member details\nSet protection level\nConfigure AI behavioral analysis\nEnable monitoring\n\nFamily member will be protected');
+            alert('Demo only. This feature is not built yet, so nothing was turned on, sent or checked.');
         }
 
         function runFamilyAIAudit() {
@@ -1537,7 +1522,7 @@
         }
 
         function activateFamilyAI() {
-            alert('Family Protection Activated\n\nAI monitoring: ALL MEMBERS\nBehavioral analysis: ACTIVE\nThreat detection: ENABLED\nAuto-response: READY\n\nYour family is AI-protected');
+            alert('Demo only. This feature is not built yet, so nothing was turned on, sent or checked.');
         }
 
         function runChildBehavioralAnalysis() {
@@ -1547,7 +1532,7 @@
         }
 
         function enableAdvancedChildAI() {
-            alert('Advanced Child AI Enabled\n\nBehavioral monitoring: ACTIVE\nSocial interaction analysis: ON\nThreat prediction: ENABLED\nParental alerts: CONFIGURED\n\nYour child is protected by AI');
+            alert('Demo only. This feature is not built yet, so nothing was turned on, sent or checked.');
         }
 
         function scanSeniorAI() {
@@ -1557,7 +1542,7 @@
         }
 
         function enableSeniorAI() {
-            alert('Senior AI Protection Enabled\n\nScam detection: ACTIVE\nCommunication monitoring: ON\nFamily alerts: ENABLED\nQuantum verification: READY\n\nSenior family member protected');
+            alert('Demo only. This feature is not built yet, so nothing was turned on, sent or checked.');
         }
 
         function runFamilyPrediction() {
@@ -1567,7 +1552,7 @@
         }
 
         function implementPreventions() {
-            alert('AI Preventions Implemented\n\nPreventive measures: DEPLOYED\nAutomated responses: ACTIVE\nFamily notifications: ENABLED\nThreat mitigation: READY\n\nFamily protected from predicted threats');
+            alert('Demo only. This feature is not built yet, so nothing was turned on, sent or checked.');
         }
 
         // Sector Compliance Functions
@@ -1579,7 +1564,7 @@
         }
 
         function enableComplianceAI() {
-            alert('AI Compliance Monitoring Activated\n\nReal-time regulation tracking\nAutomated violation detection\nPredictive compliance scoring\nIntelligent audit preparation\n\nAI-enhanced compliance active');
+            alert('Demo only. This feature is not built yet, so nothing was turned on, sent or checked.');
         }
 
         function generateComplianceReport() {
@@ -1593,7 +1578,7 @@
         }
 
         function enableGDPRAI() {
-            alert('GDPR AI Monitoring Enabled\n\nAutomated data mapping\nConsent management\nBreach detection\nAI compliance tracking\n\nGDPR AI protection active');
+            alert('Demo only. This feature is not built yet, so nothing was turned on, sent or checked.');
         }
 
         function runHIPAAAudit() {
@@ -1603,7 +1588,7 @@
         }
 
         function enableHIPAAMonitoring() {
-            alert('HIPAA Monitoring Enabled\n\nPHI encryption active\nAccess logging enabled\nBreach detection on\nAudit trails configured\n\nHIPAA monitoring operational');
+            alert('Demo only. This feature is not built yet, so nothing was turned on, sent or checked.');
         }
 
         function runSOXAudit() {
@@ -1613,7 +1598,7 @@
         }
 
         function runPCICompliance() {
-            alert('PCI-DSS Compliance Check\n\nCard data encryption: VERIFIED\nAccess controls: COMPLIANT\nNetwork security: STRONG\nVulnerability management: ACTIVE\n\nPCI-DSS compliant');
+            alert('Demo only. This feature is not built yet, so nothing was turned on, sent or checked.');
         }
 
         // Enterprise AI Functions
@@ -1624,19 +1609,19 @@
         }
 
         function enableZeroTrustAI() {
-            alert('Zero-Trust AI Activated\n\nNever trust, always verify\nAI identity verification\nBehavioral analysis\nReal-time risk assessment\n\nZero-trust security active');
+            alert('Demo only. This feature is not built yet, so nothing was turned on, sent or checked.');
         }
 
         function deployEnterpriseAI() {
-            alert('Enterprise AI Deployed\n\nAI models: ACTIVE\nThreat intelligence: INTEGRATED\nIncident response: AUTOMATED\nDashboards: CONFIGURED\n\nEnterprise AI operational');
+            alert('Demo only. This feature is not built yet, so nothing was turned on, sent or checked.');
         }
 
         function configureZeroTrust() {
-            alert('Zero-Trust Configuration\n\nIdentity verification: SET\nAccess policies: CONFIGURED\nRisk thresholds: DEFINED\nAI monitoring: ENABLED\n\nZero-trust configured');
+            alert('Demo only. This feature is not built yet, so nothing was turned on, sent or checked.');
         }
 
         function enableBehavioralAI() {
-            alert('Behavioral AI Enabled\n\nUser behavior analysis: ON\nAnomaly detection: ACTIVE\nRisk scoring: ENABLED\nAutomated response: READY\n\nBehavioral AI protecting users');
+            alert('Demo only. This feature is not built yet, so nothing was turned on, sent or checked.');
         }
 
         function runThreatIntelligence() {
@@ -1650,11 +1635,11 @@
         }
 
         function managePolicies() {
-            alert('Policy Management\n\nActive Policies: 127\nPolicy Categories: 12\nEnforcement: AUTOMATED\nCompliance Tracking: AI-POWERED\n\nPolicy management active');
+            alert('Demo only. This feature is not built yet, so nothing was turned on, sent or checked.');
         }
 
         function reviewPolicyViolations() {
-            alert('Policy Violations Review\n\nViolations Detected: 3\nSeverity: MINOR\nAuto-remediation: ENABLED\nUser notifications: SENT\n\nViolations under management');
+            alert('Demo only. This feature is not built yet, so nothing was turned on, sent or checked.');
         }
 
         // AI Security Functions
@@ -1665,19 +1650,19 @@
         }
 
         function enableNeuralDefense() {
-            alert('Neural Defense Activated\n\n47-layer network deployed\nReal-time pattern analysis\nAdaptive defense mechanisms\nSelf-evolving protocols\n\nNeural defense protecting');
+            alert('Demo only. This feature is not built yet, so nothing was turned on, sent or checked.');
         }
 
         function runMLAnalysis() {
-            alert('ML Threat Analysis Running\n\nAnalyzing patterns\nPredicting threats (30-90 days)\nIdentifying attack vectors\nProcessing 1M+ data points\n\n23 future threats predicted');
+            alert('Demo only. This feature is not built yet, so nothing was turned on, sent or checked.');
         }
 
         function trainNeuralNetwork() {
-            alert('Neural Network Training\n\nTraining on threat data\nUpdating weights\nOptimizing layers\nImproving accuracy\n\nNeural network trained');
+            alert('Demo only. This feature is not built yet, so nothing was turned on, sent or checked.');
         }
 
         function deployNeuralDefense() {
-            alert('Neural Defense Deployed\n\n47 layers active\nReal-time threat detection\nAutomated response\nContinuous learning\n\nNeural defense operational');
+            alert('Demo only. This feature is not built yet, so nothing was turned on, sent or checked.');
         }
 
         function generateMLPredictions() {
@@ -1687,15 +1672,15 @@
         }
 
         function reviewPredictedThreats() {
-            alert('Predicted Threats Review\n\nFuture Threats: 23\nPrediction Accuracy: 99.7%\nPreventive Actions: AVAILABLE\nTimeline: 30-90 days\n\nReview predicted threats');
+            alert('Demo only. This feature is not built yet, so nothing was turned on, sent or checked.');
         }
 
         function enableAutonomousOps() {
-            alert('Autonomous Operations Enabled\n\nSelf-healing: ACTIVE\nAutomated response: ON\nHuman-level decisions: ENABLED\nContinuous improvement: LEARNING\n\nAutonomous operations running');
+            alert('Demo only. This feature is not built yet, so nothing was turned on, sent or checked.');
         }
 
         function reviewAutonomousActions() {
-            alert('Autonomous Actions Review\n\nAutonomous Responses: 1,847\nSelf-Healing Events: 247\nSuccess Rate: 99.2%\nIntervention Required: 0\n\nAutonomous operations effective');
+            alert('Demo only. This feature is not built yet, so nothing was turned on, sent or checked.');
         }
 
         // Quantum Defense Functions
@@ -1706,7 +1691,7 @@
         }
 
         function runQuantumAI() {
-            alert('Quantum AI Analysis\n\nQuantum processing active\nAI threat modeling\nQuantum risk assessment\nMathematical certainty\n\nQuantum analysis complete');
+            alert('Demo only. This feature is not built yet, so nothing was turned on, sent or checked.');
         }
 
         function quantumSecurityReport() {
@@ -1714,15 +1699,15 @@
         }
 
         function enablePostQuantumCrypto() {
-            alert('Post-Quantum Cryptography Enabled\n\nNIST-approved algorithms\nQuantum-resistant encryption\nFuture-proof security\nMathematical certainty\n\nProtected against quantum attacks');
+            alert('Demo only. This feature is not built yet, so nothing was turned on, sent or checked.');
         }
 
         function setupQuantumKeys() {
-            alert('Quantum Key Distribution Setup\n\nQuantum physics-based keys\nPerfect forward secrecy\nInstant breach detection\nUnbreakable communication\n\nQuantum keys distributed');
+            alert('Demo only. This feature is not built yet, so nothing was turned on, sent or checked.');
         }
 
         function enableQuantumEntanglement() {
-            alert('Quantum Entanglement Enabled\n\nInstantaneous detection\nAny distance protection\nQuantum correlation active\nSpooky action enabled\n\nEntanglement security active');
+            alert('Demo only. This feature is not built yet, so nothing was turned on, sent or checked.');
         }
 
         window.onclick = function(event) {
@@ -1732,14 +1717,7 @@
             }
         }
 
-        setInterval(() => {
-            if (hasAdvancedAccess) {
-                if (Math.random() > 0.97) {
-                    const activeSources = document.getElementById('activeSources');
-                    if (activeSources) activeSources.textContent = parseInt(activeSources.textContent) + Math.floor(Math.random() * 3) + 1;
-                }
-            }
-        }, 3000);
+
 
         console.log('Advanced Security Center Loaded');
         console.log('AI Protection: ACTIVE');

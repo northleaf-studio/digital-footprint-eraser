@@ -39,7 +39,7 @@ https://northleaf-studio.github.io/digital-footprint-eraser/**
 
 ## **🧪 Test the Fix**
 
-### **For Your Current Account (bharathk9339@gmail.com):**
+### **For Your Current Account (the email you signed up with):**
 
 **Option A: Request New Verification**
 1. Go to: https://northleaf-studio.github.io/digital-footprint-eraser/
