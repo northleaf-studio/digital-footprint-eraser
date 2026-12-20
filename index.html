@@ -14,7 +14,7 @@
     <link rel="preconnect" href="https://cdn.jsdelivr.net">
     <link rel="dns-prefetch" href="https://cdn.jsdelivr.net">
     
-    <title>Digital Footprint Eraser - Executive Security Suite</title>
+    <title>Digital Footprint Eraser - Free Privacy Tools</title>
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>">
     
     <style>
@@ -350,22 +350,7 @@
             transform: translateY(-2px);
         }
 
-        .nav-links .nav-advanced-btn {
-            background: linear-gradient(45deg, var(--primary-violet), var(--accent-violet));
-            color: white;
-            padding: 0.6rem 1.5rem;
-            border-radius: 8px;
-            font-weight: 600;
-            margin-left: 1rem;
-            box-shadow: 0 0 20px rgba(139, 92, 246, 0.3);
-            transition: all 0.3s ease;
-        }
 
-        .nav-links .nav-advanced-btn:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 0 30px rgba(139, 92, 246, 0.5);
-            background: linear-gradient(45deg, var(--secondary-violet), var(--electric-violet));
-        }
 
         .nav-actions {
             display: flex;
@@ -480,82 +465,15 @@
             font-size: 1.2rem;
         }
 
-        .quick-access-bar {
-            background: linear-gradient(135deg, rgba(76, 29, 149, 0.15), rgba(139, 92, 246, 0.1));
-            border: 2px solid rgba(139, 92, 246, 0.3);
-            border-radius: 20px;
-            padding: 3rem 2rem;
-            margin: 3rem auto;
-            max-width: 1200px;
-            box-shadow: 0 10px 40px rgba(139, 92, 246, 0.2);
-        }
 
-        .quick-access-title {
-            text-align: center;
-            font-size: 2rem;
-            font-weight: 700;
-            margin-bottom: 2rem;
-            background: linear-gradient(45deg, var(--text-primary), var(--accent-violet));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
 
-        .quick-access-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 1.5rem;
-        }
 
-        .quick-access-card {
-            background: rgba(10, 10, 15, 0.8);
-            border: 2px solid rgba(139, 92, 246, 0.3);
-            border-radius: 12px;
-            padding: 1.5rem;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            position: relative;
-            overflow: hidden;
-        }
 
-        .quick-access-card::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: -100%;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(139, 92, 246, 0.2), transparent);
-            transition: left 0.5s ease;
-        }
 
-        .quick-access-card:hover::before {
-            left: 100%;
-        }
 
-        .quick-access-card:hover {
-            transform: translateY(-5px);
-            border-color: var(--electric-violet);
-            box-shadow: 0 10px 30px rgba(139, 92, 246, 0.4);
-        }
 
-        .quick-access-icon {
-            font-size: 2.5rem;
-            margin-bottom: 1rem;
-            display: block;
-        }
 
-        .quick-access-label {
-            font-size: 1.1rem;
-            font-weight: 600;
-            color: var(--text-primary);
-            margin-bottom: 0.5rem;
-        }
 
-        .quick-access-desc {
-            font-size: 0.85rem;
-            color: var(--text-secondary);
-            line-height: 1.4;
-        }
 
         .feature-badge {
             display: inline-block;
@@ -816,62 +734,16 @@
             font-size: 0.9rem;
         }
 
-        .advanced-features-section {
-            padding: 4rem 2rem;
-            max-width: 1400px;
-            margin: 0 auto;
-            background: linear-gradient(135deg, rgba(76, 29, 149, 0.05), rgba(139, 92, 246, 0.05));
-            border-radius: 20px;
-        }
 
-        .new-badge {
-            display: inline-block;
-            background: linear-gradient(45deg, #F59E0B, #D97706);
-            color: white;
-            padding: 0.25rem 0.75rem;
-            border-radius: 20px;
-            font-size: 0.75rem;
-            font-weight: bold;
-            margin-left: 1rem;
-            animation: pulse 2s ease-in-out infinite;
-        }
 
         @keyframes pulse {
             0%, 100% { transform: scale(1); }
             50% { transform: scale(1.05); }
         }
 
-        .advanced-card {
-            background: linear-gradient(135deg, rgba(139, 92, 246, 0.1), rgba(76, 29, 149, 0.1));
-            border: 2px solid rgba(139, 92, 246, 0.3);
-            border-radius: 16px;
-            padding: 2rem;
-            transition: all 0.3s ease;
-            cursor: pointer;
-            position: relative;
-            overflow: hidden;
-        }
 
-        .advanced-card::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: -100%;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(139, 92, 246, 0.2), transparent);
-            transition: left 0.5s ease;
-        }
 
-        .advanced-card:hover::before {
-            left: 100%;
-        }
 
-        .advanced-card:hover {
-            transform: translateY(-10px);
-            box-shadow: var(--glow-intense);
-            border-color: var(--electric-violet);
-        }
 
         .advanced-icon {
             width: 70px;
@@ -1129,7 +1001,6 @@
             .feature-strip { top: 70px; padding: 0.5rem 1rem; }
             .feature-strip-container { gap: 0.5rem; }
             .feature-strip-item { padding: 0.4rem 0.8rem; font-size: 0.8rem; }
-            .quick-access-grid { grid-template-columns: 1fr; }
             .floating-nav-widget { display: none; }
             .social-proof-banner { display: none; }
             .activity-feed { display: none; }
@@ -1152,10 +1023,6 @@
                 display: block;
                 width: 100%;
                 text-align: center;
-            }
-            .nav-links .nav-advanced-btn {
-                margin-left: 0;
-                margin-top: 0.5rem;
             }
             .nav-links.active { display: flex; }
             .mobile-menu { display: flex; }
@@ -1258,72 +1125,6 @@
             </div>
         </section>
 
-        <div class="quick-access-bar">
-            <h2 class="quick-access-title">🚀 Advanced Security Features</h2>
-            <div class="quick-access-grid">
-                <div class="quick-access-card has-tooltip" data-tooltip="Check passwords against known breaches" onclick="window.location.href='dark-web-monitoring.html'">
-                    <span class="quick-access-icon">🕵️</span>
-                    <div class="quick-access-label">Breach Checks</div>
-                    <div class="quick-access-desc">Check a password against known breaches without sending it anywhere. Email checks are coming soon.</div>
-                    <span class="feature-badge badge-ai">FREE</span>
-                </div>
-
-                <div class="quick-access-card has-tooltip" data-tooltip="Audit privacy across all social platforms" onclick="window.location.href='social-media-auditor.html'">
-                    <span class="quick-access-icon">📱</span>
-                    <div class="quick-access-label">Social Media Auditor</div>
-                    <div class="quick-access-desc">A guided checklist of the privacy settings to review on major social platforms</div>
-                    <span class="feature-badge badge-enterprise">FREE</span>
-                </div>
-
-                <div class="quick-access-card has-tooltip" data-tooltip="Not available yet" onclick="window.location.href='deepfake-detection.html'">
-                    <span class="quick-access-icon">🎭</span>
-                    <div class="quick-access-label">Deepfake Detection</div>
-                    <div class="quick-access-desc">Coming soon. Tips for spotting fake photos, voices and videos in the meantime.</div>
-                    <span class="feature-badge badge-ai">COMING SOON</span>
-                </div>
-            </div>
-        </div>
-
-        <section class="advanced-features-section">
-            <h2 class="section-title">
-                New Advanced Features
-                <span class="new-badge">NEW</span>
-            </h2>
-            <div class="features-grid">
-                <div class="advanced-card" onclick="window.location.href='dark-web-monitoring.html'">
-                    <div class="advanced-icon">🕵️</div>
-                    <h3 class="feature-title">Breach and Password Checks</h3>
-                    <p class="feature-description">
-                        Check whether a password appears in known breaches. Your password is hashed in the browser and never sent. Email lookups are coming soon.
-                    </p>
-                    <button class="btn btn-primary btn-small" onclick="window.location.href='dark-web-monitoring.html'; event.stopPropagation();">
-                        Open Checks →
-                    </button>
-                </div>
-
-                <div class="advanced-card" onclick="window.location.href='social-media-auditor.html'">
-                    <div class="advanced-icon">📱</div>
-                    <h3 class="feature-title">Social Media Privacy Auditor</h3>
-                    <p class="feature-description">
-                        A step by step checklist of the privacy settings worth reviewing on Facebook, X, LinkedIn, Instagram and more. You make the changes in each app yourself.
-                    </p>
-                    <button class="btn btn-primary btn-small" onclick="window.location.href='social-media-auditor.html'; event.stopPropagation();">
-                        Start Audit →
-                    </button>
-                </div>
-
-                <div class="advanced-card" onclick="window.location.href='deepfake-detection.html'">
-                    <div class="advanced-icon">🎭</div>
-                    <h3 class="feature-title">Deepfake Detection (coming soon)</h3>
-                    <p class="feature-description">
-                        Not available yet. The page explains what is planned and gives practical steps for checking a suspicious photo, voice note or video today.
-                    </p>
-                    <button class="btn btn-primary btn-small" onclick="window.location.href='deepfake-detection.html'; event.stopPropagation();">
-                        Learn More →
-                    </button>
-                </div>
-            </div>
-        </section>
 
         <section id="tools-section" class="tools-section">
             <h2 class="section-title">Free Privacy Tools</h2>
