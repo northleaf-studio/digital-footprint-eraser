@@ -63,4 +63,4 @@ The site has no analytics or tracking scripts. Password checks run on your devic
 
 ## License
 
-Proprietary. Copyright Northleaf Studio, all rights reserved. See `LICENSE`. The code is visible in this repository, but no one may use, copy or redistribute it without written permission.
+Proprietary. Copyright Sai Seva LLC, all rights reserved. See `LICENSE`. The code is visible in this repository, but no one may use, copy or redistribute it without written permission.
