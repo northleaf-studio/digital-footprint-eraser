@@ -334,7 +334,7 @@
 
         <div class="header">
             <h1>🕵️ Breach and Password Exposure Checks</h1>
-            <p style="color: var(--text-secondary); font-size: 1.1rem;">Check whether a password or an email address appears in known public data breaches. Every result on this page comes from a real lookup, or the page tells you plainly that no check was run.</p>
+            <p style="color: var(--text-secondary); font-size: 1.1rem;">Check whether a password appears in known public data breaches. Every result on this page comes from a real lookup, or the page tells you plainly that no check was run.</p>
 
             <div class="status-banner">
                 <div class="status-card danger">
@@ -368,23 +368,14 @@
                 <div id="passwordResults" class="breach-list" style="display: none;" aria-live="polite"></div>
             </div>
 
-            <!-- Email breach check: needs a key, never faked -->
+            <!-- Email breach check: not built yet -->
             <div class="monitoring-card">
                 <div class="card-header">
                     <div class="card-icon">📧</div>
                     <div class="card-title">Email Breach Check</div>
                 </div>
 
-                <p class="card-note">Looking up an email address needs a paid Have I Been Pwned API key kept on a small server, so the key is never exposed in this page. Until that is set up, this check says so instead of guessing.</p>
-
-                <div class="input-group">
-                    <label for="emailInput">Email address</label>
-                    <input type="email" id="emailInput" placeholder="you@example.com">
-                </div>
-
-                <button class="btn btn-primary" id="emailCheckBtn" type="button">Check Email</button>
-
-                <div id="emailResults" class="breach-list" style="display: none;" aria-live="polite"></div>
+                <div class="alert-box alert-info">Coming soon. Checking an email address against known breaches is not available yet, so this page does not ask for your email or show a result.</div>
             </div>
 
             <!-- Recent public breaches: real public list -->
@@ -413,7 +404,6 @@
         </div>
     </div>
 
-    <script src="assets/js/dfe-config.js"></script>
     <script>
         // Every result shown here comes from a real lookup. When a lookup cannot run,
         // the page says "not checked" instead of showing a made-up answer.
@@ -508,71 +498,6 @@
             }
         }
 
-        async function checkEmail() {
-            const email = document.getElementById('emailInput').value.trim();
-            const resultsDiv = document.getElementById('emailResults');
-            const endpoint = (window.DFE_CONFIG && window.DFE_CONFIG.breachCheckEndpoint) || '';
-
-            if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-                setResult(resultsDiv, 'alert-info', 'Enter a valid email address.');
-                return;
-            }
-
-            if (!endpoint) {
-                const box = setResult(resultsDiv, 'alert-info',
-                    'Not checked. The email breach check needs setup: a Have I Been Pwned API key on a small server. No result has been made up. Until then you can search your email yourself for free at ');
-                const link = document.createElement('a');
-                link.href = 'https://haveibeenpwned.com/';
-                link.target = '_blank';
-                link.rel = 'noopener noreferrer';
-                link.textContent = 'haveibeenpwned.com';
-                box.appendChild(link);
-                box.appendChild(document.createTextNode('.'));
-                return;
-            }
-
-            setLoading(resultsDiv, 'Checking known breaches...');
-
-            try {
-                const response = await fetch(endpoint + '?email=' + encodeURIComponent(email));
-                if (response.status === 404) {
-                    setResult(resultsDiv, 'alert-success', 'This email address was not found in any breach known to Have I Been Pwned.');
-                    countCheck(false);
-                    return;
-                }
-                if (!response.ok) {
-                    throw new Error('Service answered with status ' + response.status);
-                }
-                const breaches = await response.json();
-                resultsDiv.innerHTML = '';
-                setResult(resultsDiv, 'alert-danger', 'This email address appears in ' + breaches.length + ' known breach(es).');
-                breaches.forEach(breach => {
-                    const item = document.createElement('div');
-                    item.className = 'breach-item';
-                    const header = document.createElement('div');
-                    header.className = 'breach-header';
-                    const name = document.createElement('div');
-                    name.className = 'breach-name';
-                    name.textContent = breach.Title || breach.Name || 'Unnamed breach';
-                    const date = document.createElement('div');
-                    date.className = 'breach-date';
-                    date.textContent = breach.BreachDate || '';
-                    header.appendChild(name);
-                    header.appendChild(date);
-                    const details = document.createElement('div');
-                    details.className = 'breach-details';
-                    details.textContent = 'Data exposed: ' + ((breach.DataClasses || []).join(', ') || 'not listed');
-                    item.appendChild(header);
-                    item.appendChild(details);
-                    resultsDiv.appendChild(item);
-                });
-                countCheck(true);
-            } catch (error) {
-                console.warn('Email check failed:', error);
-                setResult(resultsDiv, 'alert-info', 'Not checked. The breach service could not be reached, so no result is shown.');
-            }
-        }
-
         async function refreshBreachFeed() {
             const feedDiv = document.getElementById('threatFeed');
             setLoading(feedDiv, 'Loading the public breach list...');
@@ -605,7 +530,6 @@
         }
 
         document.getElementById('passwordCheckBtn').addEventListener('click', checkPassword);
-        document.getElementById('emailCheckBtn').addEventListener('click', checkEmail);
         document.getElementById('breachFeedBtn').addEventListener('click', refreshBreachFeed);
         window.addEventListener('load', refreshBreachFeed);
     </script>

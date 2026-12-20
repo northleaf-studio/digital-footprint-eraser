@@ -1181,12 +1181,10 @@
                 <li><a href="#tools-section" onclick="scrollToTools(); return false;" class="has-tooltip" data-tooltip="Free privacy protection tools">Free Tools</a></li>
                 <li><a href="#about" onclick="goToAbout(); return false;">About Us</a></li>
                 <li><a href="#features" onclick="showPage('main', '#features'); return false;">Features</a></li>
-                <li><a href="advanced-security-enhanced.html" class="nav-advanced-btn has-tooltip" data-tooltip="Demo screens for planned features">Advanced (demo)</a></li>
             </ul>
             <div class="nav-actions">
                 <div class="user-info" id="userInfo">
                     <span id="userEmail"></span>
-                    <button class="auth-button" onclick="showUpgradeModal()">Upgrade</button>
                     <button class="auth-button" onclick="signOut()">Sign Out</button>
                 </div>
                 <div id="authButtons">
@@ -1219,10 +1217,6 @@
             <a href="deepfake-detection.html" class="feature-strip-item">
                 <span class="feature-strip-icon">🎭</span>
                 <span>Deepfake (soon)</span>
-            </a>
-            <a href="advanced-security-enhanced.html" class="feature-strip-item">
-                <span class="feature-strip-icon">⚡</span>
-                <span>Demo Screens</span>
             </a>
         </div>
     </div>
@@ -1270,7 +1264,7 @@
                 <div class="quick-access-card has-tooltip" data-tooltip="Check passwords against known breaches" onclick="window.location.href='dark-web-monitoring.html'">
                     <span class="quick-access-icon">🕵️</span>
                     <div class="quick-access-label">Breach Checks</div>
-                    <div class="quick-access-desc">Check a password against known breaches without sending it anywhere. Email checks need setup.</div>
+                    <div class="quick-access-desc">Check a password against known breaches without sending it anywhere. Email checks are coming soon.</div>
                     <span class="feature-badge badge-ai">FREE</span>
                 </div>
 
@@ -1287,13 +1281,6 @@
                     <div class="quick-access-desc">Coming soon. Tips for spotting fake photos, voices and videos in the meantime.</div>
                     <span class="feature-badge badge-ai">COMING SOON</span>
                 </div>
-
-                <div class="quick-access-card has-tooltip" data-tooltip="Demo screens with sample data" onclick="window.location.href='advanced-security-enhanced.html'">
-                    <span class="quick-access-icon">⚡</span>
-                    <div class="quick-access-label">Advanced Screens (Demo)</div>
-                    <div class="quick-access-desc">Preview screens for planned features. They show sample data, not a scan of you.</div>
-                    <span class="feature-badge badge-enterprise">DEMO</span>
-                </div>
             </div>
         </div>
 
@@ -1307,7 +1294,7 @@
                     <div class="advanced-icon">🕵️</div>
                     <h3 class="feature-title">Breach and Password Checks</h3>
                     <p class="feature-description">
-                        Check whether a password appears in known breaches. Your password is hashed in the browser and never sent. Email lookups need a Have I Been Pwned key and say "not checked" until one is set up.
+                        Check whether a password appears in known breaches. Your password is hashed in the browser and never sent. Email lookups are coming soon.
                     </p>
                     <button class="btn btn-primary btn-small" onclick="window.location.href='dark-web-monitoring.html'; event.stopPropagation();">
                         Open Checks →
@@ -1433,9 +1420,9 @@
 
                 <div class="feature-card">
                     <div class="feature-icon">📧</div>
-                    <h3 class="feature-title">Email Breach Lookup (needs setup)</h3>
+                    <h3 class="feature-title">Email Breach Lookup (coming soon)</h3>
                     <p class="feature-description">
-                        Works once a Have I Been Pwned API key is set up on a small server. Until then it says "not checked".
+                        Checking an email address against known breaches is planned. The page does not ask for your email until it works.
                     </p>
                 </div>
 
@@ -1462,11 +1449,11 @@
                 <h2 class="section-title">About Digital Footprint Eraser</h2>
                 <p style="font-size: 1.1rem; line-height: 1.8; margin-bottom: 2rem;">
                     Digital Footprint Eraser is an independent project that gives people simple, free tools to see and reduce what websites keep about them.
-                    The tools run in your own browser, and the site says plainly when a feature is not built yet or needs setup.
+                    The tools run in your own browser, and the site says plainly when a feature is not built yet.
                 </p>
                 <p style="color: var(--text-secondary); margin-bottom: 2rem;">
-                    No tool on this site can remove your information from other companies' servers on its own. Where a check needs an outside service,
-                    the page names that service and shows "not checked" rather than a guess.
+                    No tool on this site can remove your information from other companies' servers on its own. Where a check uses an outside service,
+                    the page names that service and shows "not checked" if it cannot be reached, rather than a guess.
                 </p>
             </div>
         </section>
@@ -1491,11 +1478,6 @@
         <div class="floating-nav-item" onclick="window.location.href='deepfake-detection.html'">
             <span class="floating-nav-icon">🎭</span>
             <span class="floating-nav-text">Deepfake (soon)</span>
-            <div class="status-dot status-active"></div>
-        </div>
-        <div class="floating-nav-item" onclick="window.location.href='advanced-security-enhanced.html'">
-            <span class="floating-nav-icon">⚡</span>
-            <span class="floating-nav-text">Demo Screens</span>
             <div class="status-dot status-active"></div>
         </div>
     </div>
@@ -1611,95 +1593,6 @@
         async function signOut() {
             await window.dfDB.signOut();
             location.reload();
-        }
-
-        function showUpgradeModal() {
-            const modal = document.createElement('div');
-            modal.style.cssText = `
-                position: fixed;
-                top: 0;
-                left: 0;
-                width: 100%;
-                height: 100%;
-                background: rgba(0, 0, 0, 0.9);
-                display: flex;
-                justify-content: center;
-                align-items: center;
-                z-index: 10000;
-                backdrop-filter: blur(10px);
-                overflow-y: auto;
-            `;
-            
-            modal.innerHTML = `
-                <div style="
-                    background: linear-gradient(135deg, #0A0A0F, #1a1a2e);
-                    border: 2px solid var(--accent-violet);
-                    border-radius: 16px;
-                    padding: 2rem;
-                    max-width: 1000px;
-                    width: 90%;
-                    color: #F8FAFC;
-                    box-shadow: 0 20px 60px rgba(139, 92, 246, 0.4);
-                    margin: 2rem;
-                ">
-                    <h2 style="color: var(--accent-violet); margin-bottom: 2rem; text-align: center; font-size: 2rem;">Upgrade Your Protection</h2>
-                    
-                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem; margin-bottom: 2rem;">
-                        <div style="background: rgba(76, 29, 149, 0.1); border: 2px solid rgba(139, 92, 246, 0.3); border-radius: 12px; padding: 1.5rem;">
-                            <h3 style="color: #10B981; margin-bottom: 1rem;">Free Plan</h3>
-                            <div style="font-size: 2rem; font-weight: bold; margin-bottom: 1rem;">$0<span style="font-size: 1rem; color: #CBD5E1;">/month</span></div>
-                            <ul style="list-style: none; padding: 0; margin-bottom: 1.5rem;">
-                                <li style="padding: 0.5rem 0; border-bottom: 1px solid rgba(139, 92, 246, 0.2);">✓ Basic cookie cleaning</li>
-                                <li style="padding: 0.5rem 0; border-bottom: 1px solid rgba(139, 92, 246, 0.2);">✓ Storage management</li>
-                                <li style="padding: 0.5rem 0; border-bottom: 1px solid rgba(139, 92, 246, 0.2);">✓ Password strength and breach checks</li>
-                                <li style="padding: 0.5rem 0;">✓ Browser extension</li>
-                            </ul>
-                            <button style="width: 100%; padding: 0.75rem; background: #475569; color: white; border: none; border-radius: 8px; cursor: not-allowed;">Current Plan</button>
-                        </div>
-
-                        <div style="background: linear-gradient(135deg, rgba(139, 92, 246, 0.2), rgba(76, 29, 149, 0.2)); border: 3px solid var(--accent-violet); border-radius: 12px; padding: 1.5rem; position: relative;">
-                            <div style="position: absolute; top: -12px; right: 20px; background: linear-gradient(45deg, #F59E0B, #D97706); padding: 0.25rem 1rem; border-radius: 20px; font-size: 0.8rem; font-weight: bold;">COMING SOON</div>
-                            <h3 style="color: var(--accent-violet); margin-bottom: 1rem;">Pro Plan</h3>
-                            <div style="font-size: 2rem; font-weight: bold; margin-bottom: 1rem;">$29<span style="font-size: 1rem; color: #CBD5E1;">/month</span></div>
-                            <ul style="list-style: none; padding: 0; margin-bottom: 1.5rem;">
-                                <li style="padding: 0.5rem 0; border-bottom: 1px solid rgba(139, 92, 246, 0.2);">✓ Everything in Free</li>
-                                <li style="padding: 0.5rem 0; border-bottom: 1px solid rgba(139, 92, 246, 0.2);">Planned: email breach checks</li>
-                                <li style="padding: 0.5rem 0; border-bottom: 1px solid rgba(139, 92, 246, 0.2);">Planned: data broker opt-out help</li>
-                                <li style="padding: 0.5rem 0;">Planned: up to 5 family members</li>
-                            </ul>
-                            <button onclick="initiateUpgrade('pro')" style="width: 100%; padding: 0.75rem; background: linear-gradient(45deg, var(--primary-violet), var(--accent-violet)); color: white; border: none; border-radius: 8px; cursor: pointer; font-weight: bold;">Upgrade to Pro</button>
-                        </div>
-
-                        <div style="background: rgba(76, 29, 149, 0.1); border: 2px solid rgba(236, 72, 153, 0.4); border-radius: 12px; padding: 1.5rem;">
-                            <h3 style="color: #EC4899; margin-bottom: 1rem;">Enterprise</h3>
-                            <div style="font-size: 2rem; font-weight: bold; margin-bottom: 1rem;">$99<span style="font-size: 1rem; color: #CBD5E1;">/month</span></div>
-                            <ul style="list-style: none; padding: 0; margin-bottom: 1.5rem;">
-                                <li style="padding: 0.5rem 0; border-bottom: 1px solid rgba(139, 92, 246, 0.2);">✓ Everything in Pro</li>
-                                <li style="padding: 0.5rem 0; border-bottom: 1px solid rgba(139, 92, 246, 0.2);">Planned: team accounts</li>
-                                <li style="padding: 0.5rem 0; border-bottom: 1px solid rgba(139, 92, 246, 0.2);">Planned: priority support</li>
-                                <li style="padding: 0.5rem 0;">Planned: custom integrations</li>
-                            </ul>
-                            <button onclick="initiateUpgrade('enterprise')" style="width: 100%; padding: 0.75rem; background: linear-gradient(45deg, #EC4899, #BE185D); color: white; border: none; border-radius: 8px; cursor: pointer; font-weight: bold;">Upgrade to Enterprise</button>
-                        </div>
-                    </div>
-
-                    <button onclick="this.parentElement.parentElement.remove()" style="
-                        width: 100%;
-                        background: transparent;
-                        border: 1px solid rgba(139, 92, 246, 0.3);
-                        color: var(--text-secondary);
-                        padding: 0.75rem;
-                        border-radius: 8px;
-                        cursor: pointer;
-                    ">Close</button>
-                </div>
-            `;
-            
-            document.body.appendChild(modal);
-        }
-
-        function initiateUpgrade(plan) {
-            alert('Paid plans are not available yet. Nothing has been charged, and every tool on this site is free for now.');
         }
 
         function showPage(page, scrollToSection = null) {

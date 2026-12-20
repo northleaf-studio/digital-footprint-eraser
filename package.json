@@ -38,51 +38,10 @@
     "node": ">=18.0.0",
     "npm": ">=9.0.0"
   },
-  "dependencies": {
-    "express": "^4.18.2",
-    "helmet": "^7.0.0",
-    "cors": "^2.8.5",
-    "rate-limiter-flexible": "^3.0.8",
-    "bcryptjs": "^2.4.3",
-    "jsonwebtoken": "^9.0.2",
-    "crypto": "^1.0.1",
-    "node-forge": "^1.3.1",
-    "axios": "^1.5.0",
-    "winston": "^3.10.0",
-    "morgan": "^1.10.0",
-    "compression": "^1.7.4",
-    "dotenv": "^16.3.1"
-  },
+  "dependencies": {},
   "devDependencies": {
-    "jest": "^29.6.2",
-    "playwright": "^1.37.1",
     "eslint": "^8.47.0",
-    "eslint-plugin-security": "^1.7.1",
-    "eslint-config-airbnb-base": "^15.0.0",
-    "terser": "^5.19.2",
-    "imagemin": "^8.0.1",
-    "imagemin-mozjpeg": "^10.0.0",
-    "imagemin-pngquant": "^9.0.2",
-    "http-server": "^14.1.1",
-    "jsdoc": "^4.0.2",
-    "nodemon": "^3.0.1",
-    "concurrently": "^8.2.0",
-    "cross-env": "^7.0.3",
-    "@types/node": "^20.5.0",
-    "typescript": "^5.1.6",
-    "supertest": "^6.3.3",
-    "sinon": "^15.2.0",
-    "nyc": "^15.1.0",
-    "husky": "^8.0.3",
-    "lint-staged": "^13.2.3"
-  },
-  "optionalDependencies": {
-    "sharp": "^0.32.4",
-    "canvas": "^2.11.2"
-  },
-  "peerDependencies": {
-    "kubernetes-client": "^9.0.0",
-    "aws-sdk": "^2.1450.0"
+    "http-server": "^14.1.1"
   },
   "browserslist": [
     "> 1%",
@@ -90,28 +49,6 @@
     "not dead",
     "not ie 11"
   ],
-  "jest": {
-    "testEnvironment": "jsdom",
-    "coverageDirectory": "coverage",
-    "collectCoverageFrom": [
-      "**/*.js",
-      "!node_modules/**",
-      "!coverage/**",
-      "!dist/**"
-    ],
-    "coverageThreshold": {
-      "global": {
-        "branches": 80,
-        "functions": 80,
-        "lines": 80,
-        "statements": 80
-      }
-    },
-    "testMatch": [
-      "**/tests/**/*.test.js",
-      "**/tests/**/*.spec.js"
-    ]
-  },
   "eslintConfig": {
     "extends": [
       "airbnb-base",
@@ -130,97 +67,5 @@
       "security/detect-unsafe-regex": "error"
     }
   },
-  "husky": {
-    "hooks": {
-      "pre-commit": "lint-staged && npm run test:security",
-      "pre-push": "npm run audit:security"
-    }
-  },
-  "lint-staged": {
-    "*.js": [
-      "eslint --fix",
-      "git add"
-    ],
-    "*.{json,md}": [
-      "prettier --write",
-      "git add"
-    ]
-  },
-  "nyc": {
-    "reporter": [
-      "text",
-      "html",
-      "lcov"
-    ],
-    "exclude": [
-      "tests/**",
-      "coverage/**",
-      "node_modules/**"
-    ]
-  },
-  "config": {
-    "security": {
-      "level": "military-grade",
-      "quantum-ready": true,
-      "ai-enhanced": true,
-      "compliance-frameworks": [
-        "GDPR",
-        "HIPAA",
-        "SOX",
-        "FISMA",
-        "CCPA",
-        "PIPEDA",
-        "LGPD",
-        "ISO27001",
-        "SOC2",
-        "NIST"
-      ]
-    }
-  },
-  "funding": {
-    "type": "enterprise",
-    "url": "https://digital-footprint-eraser.com/enterprise"
-  },
-  "files": [
-    "index.html",
-    "advanced-security-enhanced.html",
-    "advanced-security-complete.js",
-    "docs/",
-    "dist/",
-    "LICENSE-ENTERPRISE.md",
-    "SECURITY.md",
-    "COMPLIANCE.md"
-  ],
-  "publishConfig": {
-    "registry": "https://npm.digital-footprint-eraser.com",
-    "access": "restricted"
-  },
-  "enterprise": {
-    "support": {
-      "email": "enterprise@digital-footprint-eraser.com",
-      "phone": "+1-800-PRIVACY",
-      "sla": "24/7",
-      "response-time": "< 15 minutes"
-    },
-    "certifications": [
-      "ISO27001",
-      "SOC2-Type-II",
-      "FedRAMP-Moderate",
-      "Common-Criteria-EAL4+"
-    ],
-    "compliance": {
-      "frameworks": 52,
-      "automated-reporting": true,
-      "real-time-monitoring": true,
-      "executive-dashboards": true
-    },
-    "security-features": {
-      "quantum-cryptography": true,
-      "ai-threat-detection": true,
-      "zero-trust-architecture": true,
-      "behavioral-analysis": true,
-      "family-protection": true,
-      "enterprise-management": true
-    }
-  }
+  "private": true
 }

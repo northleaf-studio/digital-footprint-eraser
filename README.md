@@ -17,21 +17,15 @@ Live site: https://northleaf-studio.github.io/digital-footprint-eraser/
 | Email sign up and sign in | `auth.html`, `index.html` | Supabase email authentication with verification. |
 | Browser extension | `extension/` | Blocks requests to common ad and analytics domains, clears cookies for the current site or for known ad domains, and shows what a page stores. |
 
-## Needs setup
-
-**Email breach check** (`dark-web-monitoring.html`). Looking up an email address uses the Have I Been Pwned `breachedaccount` API, which needs a paid API key. The key must stay on a server, never in this public site. Until a server address is set in `assets/js/dfe-config.js`, the page shows "Not checked, needs setup" and never a made-up result.
-
-To turn it on, run a small server (for example a Cloudflare Worker) that calls `https://haveibeenpwned.com/api/v3/breachedaccount/{email}` with your key, then put the server address in `breachCheckEndpoint`.
-
 ## Not built yet
 
 These are clearly marked in the app:
 
+- Email breach check (`dark-web-monitoring.html`): coming soon. It will need a paid Have I Been Pwned API key kept on a small server, never in this public site.
 - Deepfake detection (`deepfake-detection.html`): coming soon, with practical tips in the meantime.
 - Data marketplace scanning and identity monitoring.
 - Family protection.
-- Demo screens with sample data: `advanced-security-enhanced.html`, `executive-analytics.html`, `predictive-exposure-intel.html`, `sector-compliance.html`, `time-machine-landing.html`, `new-features.html`. Each shows a banner saying its numbers are sample data.
-- Paid plans: the upgrade window lists planned features only, and no payment is taken.
+- Paid plans: none. Every tool on the site is free, and the site shows no prices or refund promises.
 
 ## Run it locally
 
@@ -42,6 +36,8 @@ python3 -m http.server 8000
 ```
 
 Then open http://localhost:8000.
+
+Or with Docker: `docker compose up --build`, then open http://localhost:8080.
 
 ## Load the browser extension
 
