@@ -1,5 +1,7 @@
 # 🚀 NEW FEATURES DOCUMENTATION
 
+> **Status note:** This document describes plans and design ideas. It is not a description of what the code does today, and figures, certifications or compliance claims in it are not verified. See README.md for what currently works.
+
 ## Overview
 Three enterprise-grade features have been implemented to provide cutting-edge privacy protection:
 

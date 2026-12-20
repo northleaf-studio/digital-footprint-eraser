@@ -220,4 +220,466 @@ function performPageAnalysis() {
             const elements = document.querySelectorAll(selector);
             if (elements.length > 0) {
                 analysis.socialWidgets += elements.length;
-                analysis.details.push(`Social widgets: ${elements.length}`);\n            }\n        });\n        \n        // Calculate risk level\n        let riskScore = 0;\n        riskScore += analysis.trackers * 10;\n        riskScore += analysis.cookies * 2;\n        riskScore += analysis.socialWidgets * 5;\n        \n        if (riskScore >= 50) {\n            analysis.risk = 'high';\n        } else if (riskScore >= 20) {\n            analysis.risk = 'medium';\n        } else {\n            analysis.risk = 'low';\n        }\n        \n    } catch (error) {\n        console.error('Page analysis error:', error);\n    }\n    \n    return analysis;\n}\n\n/**\n * Update the entire UI with current state\n */\nfunction updateUI() {\n    // Update privacy score\n    const privacyScoreEl = document.getElementById('privacyScore');\n    if (privacyScoreEl) {\n        privacyScoreEl.textContent = popupState.privacyScore;\n    }\n    \n    // Update statistics\n    const trackersBlockedEl = document.getElementById('trackersBlocked');\n    if (trackersBlockedEl) {\n        trackersBlockedEl.textContent = formatNumber(popupState.trackersBlocked);\n    }\n    \n    const cookiesRemovedEl = document.getElementById('cookiesRemoved');\n    if (cookiesRemovedEl) {\n        cookiesRemovedEl.textContent = formatNumber(popupState.cookiesRemoved);\n    }\n    \n    // Update last cleanup time\n    const lastCleanupEl = document.getElementById('lastCleanup');\n    if (lastCleanupEl) {\n        lastCleanupEl.textContent = popupState.lastCleanup ? \n            `Last cleanup: ${formatTime(popupState.lastCleanup)}` : \n            'Last cleanup: Never';\n    }\n    \n    // Update page analysis\n    updateAnalysisUI();\n    \n    // Update status indicator\n    updateStatusIndicator();\n}\n\n/**\n * Update page analysis section\n */\nfunction updateAnalysisUI(status = 'complete') {\n    const pageTrackersEl = document.getElementById('pageTrackers');\n    const pageCookiesEl = document.getElementById('pageCookies');\n    const pageRiskEl = document.getElementById('pageRisk');\n    \n    if (status === 'scanning') {\n        if (pageTrackersEl) pageTrackersEl.textContent = 'Scanning...';\n        if (pageCookiesEl) pageCookiesEl.textContent = 'Scanning...';\n        if (pageRiskEl) {\n            pageRiskEl.textContent = 'Analyzing...';\n            pageRiskEl.className = 'analysis-value risk';\n        }\n        return;\n    }\n    \n    // Update with analysis results\n    if (pageTrackersEl) {\n        pageTrackersEl.textContent = popupState.pageAnalysis.trackers;\n    }\n    \n    if (pageCookiesEl) {\n        pageCookiesEl.textContent = popupState.pageAnalysis.cookies;\n    }\n    \n    if (pageRiskEl) {\n        const risk = popupState.pageAnalysis.risk;\n        pageRiskEl.textContent = risk.charAt(0).toUpperCase() + risk.slice(1);\n        pageRiskEl.className = `analysis-value risk ${risk}`;\n    }\n}\n\n/**\n * Update status indicator\n */\nfunction updateStatusIndicator() {\n    const statusDot = document.querySelector('.status-dot');\n    const statusText = document.querySelector('.status-text');\n    \n    if (statusDot && statusText) {\n        if (popupState.protectionEnabled) {\n            statusDot.className = 'status-dot active';\n            statusText.textContent = 'Protected';\n        } else {\n            statusDot.className = 'status-dot inactive';\n            statusText.textContent = 'Inactive';\n        }\n    }\n}\n\n/**\n * Bind event listeners to UI elements\n */\nfunction bindEventListeners() {\n    // Quick cleanup button\n    const quickCleanupBtn = document.getElementById('quickCleanup');\n    if (quickCleanupBtn) {\n        quickCleanupBtn.addEventListener('click', handleQuickCleanup);\n    }\n    \n    // Privacy scan button\n    const privacyScanBtn = document.getElementById('privacyScan');\n    if (privacyScanBtn) {\n        privacyScanBtn.addEventListener('click', handlePrivacyScan);\n    }\n    \n    // Block trackers button\n    const blockTrackersBtn = document.getElementById('blockTrackers');\n    if (blockTrackersBtn) {\n        blockTrackersBtn.addEventListener('click', handleBlockTrackers);\n    }\n    \n    // Clear cookies button\n    const clearCookiesBtn = document.getElementById('clearCookies');\n    if (clearCookiesBtn) {\n        clearCookiesBtn.addEventListener('click', handleClearCookies);\n    }\n    \n    // Protection toggle\n    const protectionToggle = document.getElementById('protectionToggle');\n    if (protectionToggle) {\n        protectionToggle.addEventListener('change', handleProtectionToggle);\n    }\n    \n    // Open full app button\n    const openFullAppBtn = document.getElementById('openFullApp');\n    if (openFullAppBtn) {\n        openFullAppBtn.addEventListener('click', handleOpenFullApp);\n    }\n    \n    // Open settings button\n    const openSettingsBtn = document.getElementById('openSettings');\n    if (openSettingsBtn) {\n        openSettingsBtn.addEventListener('click', handleOpenSettings);\n    }\n}\n\n/**\n * Event Handlers\n */\nasync function handleQuickCleanup() {\n    console.log('🧹 Quick cleanup requested');\n    \n    try {\n        showLoading('Performing cleanup...');\n        \n        // Send cleanup request to background script\n        const response = await chrome.runtime.sendMessage({\n            action: 'performQuickCleanup'\n        });\n        \n        if (response && response.success) {\n            // Update statistics\n            popupState.cookiesRemoved += response.results.cookiesRemoved || 0;\n            popupState.lastCleanup = new Date().toISOString();\n            \n            // Save to storage\n            await chrome.storage.local.set({\n                cookiesRemoved: popupState.cookiesRemoved,\n                lastCleanup: popupState.lastCleanup\n            });\n            \n            // Update UI\n            updateUI();\n            \n            showNotification('Cleanup completed successfully!', 'success');\n        } else {\n            showNotification('Cleanup failed. Please try again.', 'error');\n        }\n        \n    } catch (error) {\n        console.error('Quick cleanup failed:', error);\n        showNotification('Cleanup encountered an error', 'error');\n    } finally {\n        hideLoading();\n    }\n}\n\nasync function handlePrivacyScan() {\n    console.log('🔍 Privacy scan requested');\n    \n    try {\n        showLoading('Scanning page...');\n        \n        // Re-analyze current page\n        await analyzeCurrentPage();\n        updateAnalysisUI();\n        \n        showNotification('Privacy scan completed', 'success');\n        \n    } catch (error) {\n        console.error('Privacy scan failed:', error);\n        showNotification('Scan failed', 'error');\n    } finally {\n        hideLoading();\n    }\n}\n\nasync function handleBlockTrackers() {\n    console.log('🛡️ Block trackers requested');\n    \n    try {\n        showLoading('Blocking trackers...');\n        \n        // Send block trackers request to background script\n        const response = await chrome.runtime.sendMessage({\n            action: 'blockTrackers',\n            tabId: popupState.currentTab.id\n        });\n        \n        if (response && response.success) {\n            popupState.trackersBlocked += response.trackersBlocked || 0;\n            \n            await chrome.storage.local.set({\n                trackersBlocked: popupState.trackersBlocked\n            });\n            \n            updateUI();\n            showNotification('Trackers blocked successfully!', 'success');\n        } else {\n            showNotification('Failed to block trackers', 'error');\n        }\n        \n    } catch (error) {\n        console.error('Block trackers failed:', error);\n        showNotification('Tracker blocking failed', 'error');\n    } finally {\n        hideLoading();\n    }\n}\n\nasync function handleClearCookies() {\n    console.log('🍪 Clear cookies requested');\n    \n    try {\n        showLoading('Clearing cookies...');\n        \n        // Send clear cookies request to background script\n        const response = await chrome.runtime.sendMessage({\n            action: 'clearCookies',\n            domain: new URL(popupState.currentTab.url).hostname\n        });\n        \n        if (response && response.success) {\n            popupState.cookiesRemoved += response.cookiesCleared || 0;\n            \n            await chrome.storage.local.set({\n                cookiesRemoved: popupState.cookiesRemoved\n            });\n            \n            // Re-analyze page\n            await analyzeCurrentPage();\n            updateUI();\n            \n            showNotification('Cookies cleared successfully!', 'success');\n        } else {\n            showNotification('Failed to clear cookies', 'error');\n        }\n        \n    } catch (error) {\n        console.error('Clear cookies failed:', error);\n        showNotification('Cookie clearing failed', 'error');\n    } finally {\n        hideLoading();\n    }\n}\n\nasync function handleProtectionToggle(event) {\n    const enabled = event.target.checked;\n    console.log('🛡️ Protection toggle:', enabled);\n    \n    try {\n        // Update local state\n        popupState.protectionEnabled = enabled;\n        \n        // Send toggle request to background script\n        const response = await chrome.runtime.sendMessage({\n            action: 'toggleProtection',\n            enabled: enabled\n        });\n        \n        if (response && response.success) {\n            // Save setting\n            await chrome.storage.sync.set({\n                privacyProtectionEnabled: enabled\n            });\n            \n            updateStatusIndicator();\n            \n            const message = enabled ? 'Privacy protection enabled' : 'Privacy protection disabled';\n            showNotification(message, 'success');\n        } else {\n            // Revert toggle if failed\n            event.target.checked = !enabled;\n            showNotification('Failed to toggle protection', 'error');\n        }\n        \n    } catch (error) {\n        console.error('Protection toggle failed:', error);\n        event.target.checked = !enabled;\n        showNotification('Toggle failed', 'error');\n    }\n}\n\nfunction handleOpenFullApp() {\n    console.log('🚀 Opening full app');\n    \n    chrome.tabs.create({\n        url: 'https://northleaf-studio.github.io/digital-footprint-eraser/?source=extension-popup'\n    });\n    \n    window.close();\n}\n\nfunction handleOpenSettings() {\n    console.log('⚙️ Opening settings');\n    \n    chrome.runtime.openOptionsPage();\n    window.close();\n}\n\n/**\n * UI Helper Functions\n */\nfunction showLoading(message = 'Processing...') {\n    const loadingOverlay = document.getElementById('loadingOverlay');\n    const loadingText = document.querySelector('.loading-text');\n    \n    if (loadingText) {\n        loadingText.textContent = message;\n    }\n    \n    if (loadingOverlay) {\n        loadingOverlay.style.display = 'flex';\n    }\n}\n\nfunction hideLoading() {\n    const loadingOverlay = document.getElementById('loadingOverlay');\n    if (loadingOverlay) {\n        loadingOverlay.style.display = 'none';\n    }\n}\n\nfunction showNotification(message, type = 'success') {\n    const notification = document.getElementById('notification');\n    const notificationIcon = document.querySelector('.notification-icon');\n    const notificationMessage = document.querySelector('.notification-message');\n    \n    if (notification && notificationIcon && notificationMessage) {\n        // Set icon based on type\n        switch (type) {\n            case 'success':\n                notificationIcon.className = 'notification-icon fas fa-check-circle success';\n                break;\n            case 'error':\n                notificationIcon.className = 'notification-icon fas fa-exclamation-circle error';\n                break;\n            case 'warning':\n                notificationIcon.className = 'notification-icon fas fa-exclamation-triangle warning';\n                break;\n            default:\n                notificationIcon.className = 'notification-icon fas fa-info-circle';\n        }\n        \n        notificationMessage.textContent = message;\n        notification.style.display = 'block';\n        \n        // Auto-hide after 3 seconds\n        setTimeout(() => {\n            notification.style.display = 'none';\n        }, 3000);\n    }\n}\n\n/**\n * Utility Functions\n */\nfunction formatNumber(num) {\n    if (num >= 1000000) {\n        return (num / 1000000).toFixed(1) + 'M';\n    } else if (num >= 1000) {\n        return (num / 1000).toFixed(1) + 'K';\n    }\n    return num.toString();\n}\n\nfunction formatTime(isoString) {\n    try {\n        const date = new Date(isoString);\n        const now = new Date();\n        const diffMs = now - date;\n        const diffMins = Math.floor(diffMs / 60000);\n        const diffHours = Math.floor(diffMins / 60);\n        const diffDays = Math.floor(diffHours / 24);\n        \n        if (diffMins < 60) {\n            return `${diffMins}m ago`;\n        } else if (diffHours < 24) {\n            return `${diffHours}h ago`;\n        } else if (diffDays < 7) {\n            return `${diffDays}d ago`;\n        } else {\n            return date.toLocaleDateString();\n        }\n    } catch (error) {\n        return 'Unknown';\n    }\n}\n\n// Listen for messages from background script\nchrome.runtime.onMessage.addListener((message, sender, sendResponse) => {\n    console.log('📨 Message received in popup:', message);\n    \n    switch (message.type) {\n        case 'statsUpdated':\n            // Update statistics when background script reports changes\n            if (message.stats) {\n                Object.assign(popupState, message.stats);\n                updateUI();\n            }\n            break;\n        case 'protectionStatusChanged':\n            // Update protection status\n            popupState.protectionEnabled = message.enabled;\n            updateStatusIndicator();\n            break;\n        case 'pageAnalysisComplete':\n            // Update page analysis\n            if (message.analysis) {\n                popupState.pageAnalysis = message.analysis;\n                updateAnalysisUI();\n            }\n            break;\n    }\n});\n\nconsole.log('🔐 Digital Footprint Eraser: Popup script loaded');\nconsole.log('🎨 UI: Ready for user interaction');\nconsole.log('📡 Communication: Connected to background script');
+                analysis.details.push(`Social widgets: ${elements.length}`);
+            }
+        });
+        
+        // Calculate risk level
+        let riskScore = 0;
+        riskScore += analysis.trackers * 10;
+        riskScore += analysis.cookies * 2;
+        riskScore += analysis.socialWidgets * 5;
+        
+        if (riskScore >= 50) {
+            analysis.risk = 'high';
+        } else if (riskScore >= 20) {
+            analysis.risk = 'medium';
+        } else {
+            analysis.risk = 'low';
+        }
+        
+    } catch (error) {
+        console.error('Page analysis error:', error);
+    }
+    
+    return analysis;
+}
+
+/**
+ * Update the entire UI with current state
+ */
+function updateUI() {
+    // Update privacy score
+    const privacyScoreEl = document.getElementById('privacyScore');
+    if (privacyScoreEl) {
+        privacyScoreEl.textContent = popupState.privacyScore;
+    }
+    
+    // Update statistics
+    const trackersBlockedEl = document.getElementById('trackersBlocked');
+    if (trackersBlockedEl) {
+        trackersBlockedEl.textContent = formatNumber(popupState.trackersBlocked);
+    }
+    
+    const cookiesRemovedEl = document.getElementById('cookiesRemoved');
+    if (cookiesRemovedEl) {
+        cookiesRemovedEl.textContent = formatNumber(popupState.cookiesRemoved);
+    }
+    
+    // Update last cleanup time
+    const lastCleanupEl = document.getElementById('lastCleanup');
+    if (lastCleanupEl) {
+        lastCleanupEl.textContent = popupState.lastCleanup ? 
+            `Last cleanup: ${formatTime(popupState.lastCleanup)}` : 
+            'Last cleanup: Never';
+    }
+    
+    // Update page analysis
+    updateAnalysisUI();
+    
+    // Update status indicator
+    updateStatusIndicator();
+}
+
+/**
+ * Update page analysis section
+ */
+function updateAnalysisUI(status = 'complete') {
+    const pageTrackersEl = document.getElementById('pageTrackers');
+    const pageCookiesEl = document.getElementById('pageCookies');
+    const pageRiskEl = document.getElementById('pageRisk');
+    
+    if (status === 'scanning') {
+        if (pageTrackersEl) pageTrackersEl.textContent = 'Scanning...';
+        if (pageCookiesEl) pageCookiesEl.textContent = 'Scanning...';
+        if (pageRiskEl) {
+            pageRiskEl.textContent = 'Analyzing...';
+            pageRiskEl.className = 'analysis-value risk';
+        }
+        return;
+    }
+    
+    // Update with analysis results
+    if (pageTrackersEl) {
+        pageTrackersEl.textContent = popupState.pageAnalysis.trackers;
+    }
+    
+    if (pageCookiesEl) {
+        pageCookiesEl.textContent = popupState.pageAnalysis.cookies;
+    }
+    
+    if (pageRiskEl) {
+        const risk = popupState.pageAnalysis.risk;
+        pageRiskEl.textContent = risk.charAt(0).toUpperCase() + risk.slice(1);
+        pageRiskEl.className = `analysis-value risk ${risk}`;
+    }
+}
+
+/**
+ * Update status indicator
+ */
+function updateStatusIndicator() {
+    const statusDot = document.querySelector('.status-dot');
+    const statusText = document.querySelector('.status-text');
+    
+    if (statusDot && statusText) {
+        if (popupState.protectionEnabled) {
+            statusDot.className = 'status-dot active';
+            statusText.textContent = 'Protected';
+        } else {
+            statusDot.className = 'status-dot inactive';
+            statusText.textContent = 'Inactive';
+        }
+    }
+}
+
+/**
+ * Bind event listeners to UI elements
+ */
+function bindEventListeners() {
+    // Quick cleanup button
+    const quickCleanupBtn = document.getElementById('quickCleanup');
+    if (quickCleanupBtn) {
+        quickCleanupBtn.addEventListener('click', handleQuickCleanup);
+    }
+    
+    // Privacy scan button
+    const privacyScanBtn = document.getElementById('privacyScan');
+    if (privacyScanBtn) {
+        privacyScanBtn.addEventListener('click', handlePrivacyScan);
+    }
+    
+    // Block trackers button
+    const blockTrackersBtn = document.getElementById('blockTrackers');
+    if (blockTrackersBtn) {
+        blockTrackersBtn.addEventListener('click', handleBlockTrackers);
+    }
+    
+    // Clear cookies button
+    const clearCookiesBtn = document.getElementById('clearCookies');
+    if (clearCookiesBtn) {
+        clearCookiesBtn.addEventListener('click', handleClearCookies);
+    }
+    
+    // Protection toggle
+    const protectionToggle = document.getElementById('protectionToggle');
+    if (protectionToggle) {
+        protectionToggle.addEventListener('change', handleProtectionToggle);
+    }
+    
+    // Open full app button
+    const openFullAppBtn = document.getElementById('openFullApp');
+    if (openFullAppBtn) {
+        openFullAppBtn.addEventListener('click', handleOpenFullApp);
+    }
+    
+    // Open settings button
+    const openSettingsBtn = document.getElementById('openSettings');
+    if (openSettingsBtn) {
+        openSettingsBtn.addEventListener('click', handleOpenSettings);
+    }
+}
+
+/**
+ * Event Handlers
+ */
+async function handleQuickCleanup() {
+    console.log('🧹 Quick cleanup requested');
+    
+    try {
+        showLoading('Performing cleanup...');
+        
+        // Send cleanup request to background script
+        const response = await chrome.runtime.sendMessage({
+            action: 'performQuickCleanup'
+        });
+        
+        if (response && response.success) {
+            // Update statistics
+            popupState.cookiesRemoved += response.results.cookiesRemoved || 0;
+            popupState.lastCleanup = new Date().toISOString();
+            
+            // Save to storage
+            await chrome.storage.local.set({
+                cookiesRemoved: popupState.cookiesRemoved,
+                lastCleanup: popupState.lastCleanup
+            });
+            
+            // Update UI
+            updateUI();
+            
+            showNotification('Cleanup completed successfully!', 'success');
+        } else {
+            showNotification('Cleanup failed. Please try again.', 'error');
+        }
+        
+    } catch (error) {
+        console.error('Quick cleanup failed:', error);
+        showNotification('Cleanup encountered an error', 'error');
+    } finally {
+        hideLoading();
+    }
+}
+
+async function handlePrivacyScan() {
+    console.log('🔍 Privacy scan requested');
+    
+    try {
+        showLoading('Scanning page...');
+        
+        // Re-analyze current page
+        await analyzeCurrentPage();
+        updateAnalysisUI();
+        
+        showNotification('Privacy scan completed', 'success');
+        
+    } catch (error) {
+        console.error('Privacy scan failed:', error);
+        showNotification('Scan failed', 'error');
+    } finally {
+        hideLoading();
+    }
+}
+
+async function handleBlockTrackers() {
+    console.log('🛡️ Block trackers requested');
+    
+    try {
+        showLoading('Blocking trackers...');
+        
+        // Send block trackers request to background script
+        const response = await chrome.runtime.sendMessage({
+            action: 'blockTrackers',
+            tabId: popupState.currentTab.id
+        });
+        
+        if (response && response.success) {
+            popupState.trackersBlocked += response.trackersBlocked || 0;
+            
+            await chrome.storage.local.set({
+                trackersBlocked: popupState.trackersBlocked
+            });
+            
+            updateUI();
+            showNotification('Trackers blocked successfully!', 'success');
+        } else {
+            showNotification('Failed to block trackers', 'error');
+        }
+        
+    } catch (error) {
+        console.error('Block trackers failed:', error);
+        showNotification('Tracker blocking failed', 'error');
+    } finally {
+        hideLoading();
+    }
+}
+
+async function handleClearCookies() {
+    console.log('🍪 Clear cookies requested');
+    
+    try {
+        showLoading('Clearing cookies...');
+        
+        // Send clear cookies request to background script
+        const response = await chrome.runtime.sendMessage({
+            action: 'clearCookies',
+            domain: new URL(popupState.currentTab.url).hostname
+        });
+        
+        if (response && response.success) {
+            popupState.cookiesRemoved += response.cookiesCleared || 0;
+            
+            await chrome.storage.local.set({
+                cookiesRemoved: popupState.cookiesRemoved
+            });
+            
+            // Re-analyze page
+            await analyzeCurrentPage();
+            updateUI();
+            
+            showNotification('Cookies cleared successfully!', 'success');
+        } else {
+            showNotification('Failed to clear cookies', 'error');
+        }
+        
+    } catch (error) {
+        console.error('Clear cookies failed:', error);
+        showNotification('Cookie clearing failed', 'error');
+    } finally {
+        hideLoading();
+    }
+}
+
+async function handleProtectionToggle(event) {
+    const enabled = event.target.checked;
+    console.log('🛡️ Protection toggle:', enabled);
+    
+    try {
+        // Update local state
+        popupState.protectionEnabled = enabled;
+        
+        // Send toggle request to background script
+        const response = await chrome.runtime.sendMessage({
+            action: 'toggleProtection',
+            enabled: enabled
+        });
+        
+        if (response && response.success) {
+            // Save setting
+            await chrome.storage.sync.set({
+                privacyProtectionEnabled: enabled
+            });
+            
+            updateStatusIndicator();
+            
+            const message = enabled ? 'Privacy protection enabled' : 'Privacy protection disabled';
+            showNotification(message, 'success');
+        } else {
+            // Revert toggle if failed
+            event.target.checked = !enabled;
+            showNotification('Failed to toggle protection', 'error');
+        }
+        
+    } catch (error) {
+        console.error('Protection toggle failed:', error);
+        event.target.checked = !enabled;
+        showNotification('Toggle failed', 'error');
+    }
+}
+
+function handleOpenFullApp() {
+    console.log('🚀 Opening full app');
+    
+    chrome.tabs.create({
+        url: 'https://northleaf-studio.github.io/digital-footprint-eraser/?source=extension-popup'
+    });
+    
+    window.close();
+}
+
+function handleOpenSettings() {
+    console.log('⚙️ Opening settings');
+    
+    chrome.runtime.openOptionsPage();
+    window.close();
+}
+
+/**
+ * UI Helper Functions
+ */
+function showLoading(message = 'Processing...') {
+    const loadingOverlay = document.getElementById('loadingOverlay');
+    const loadingText = document.querySelector('.loading-text');
+    
+    if (loadingText) {
+        loadingText.textContent = message;
+    }
+    
+    if (loadingOverlay) {
+        loadingOverlay.style.display = 'flex';
+    }
+}
+
+function hideLoading() {
+    const loadingOverlay = document.getElementById('loadingOverlay');
+    if (loadingOverlay) {
+        loadingOverlay.style.display = 'none';
+    }
+}
+
+function showNotification(message, type = 'success') {
+    const notification = document.getElementById('notification');
+    const notificationIcon = document.querySelector('.notification-icon');
+    const notificationMessage = document.querySelector('.notification-message');
+    
+    if (notification && notificationIcon && notificationMessage) {
+        // Set icon based on type
+        switch (type) {
+            case 'success':
+                notificationIcon.className = 'notification-icon fas fa-check-circle success';
+                break;
+            case 'error':
+                notificationIcon.className = 'notification-icon fas fa-exclamation-circle error';
+                break;
+            case 'warning':
+                notificationIcon.className = 'notification-icon fas fa-exclamation-triangle warning';
+                break;
+            default:
+                notificationIcon.className = 'notification-icon fas fa-info-circle';
+        }
+        
+        notificationMessage.textContent = message;
+        notification.style.display = 'block';
+        
+        // Auto-hide after 3 seconds
+        setTimeout(() => {
+            notification.style.display = 'none';
+        }, 3000);
+    }
+}
+
+/**
+ * Utility Functions
+ */
+function formatNumber(num) {
+    if (num >= 1000000) {
+        return (num / 1000000).toFixed(1) + 'M';
+    } else if (num >= 1000) {
+        return (num / 1000).toFixed(1) + 'K';
+    }
+    return num.toString();
+}
+
+function formatTime(isoString) {
+    try {
+        const date = new Date(isoString);
+        const now = new Date();
+        const diffMs = now - date;
+        const diffMins = Math.floor(diffMs / 60000);
+        const diffHours = Math.floor(diffMins / 60);
+        const diffDays = Math.floor(diffHours / 24);
+        
+        if (diffMins < 60) {
+            return `${diffMins}m ago`;
+        } else if (diffHours < 24) {
+            return `${diffHours}h ago`;
+        } else if (diffDays < 7) {
+            return `${diffDays}d ago`;
+        } else {
+            return date.toLocaleDateString();
+        }
+    } catch (error) {
+        return 'Unknown';
+    }
+}
+
+// Listen for messages from background script
+chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
+    console.log('📨 Message received in popup:', message);
+    
+    switch (message.type) {
+        case 'statsUpdated':
+            // Update statistics when background script reports changes
+            if (message.stats) {
+                Object.assign(popupState, message.stats);
+                updateUI();
+            }
+            break;
+        case 'protectionStatusChanged':
+            // Update protection status
+            popupState.protectionEnabled = message.enabled;
+            updateStatusIndicator();
+            break;
+        case 'pageAnalysisComplete':
+            // Update page analysis
+            if (message.analysis) {
+                popupState.pageAnalysis = message.analysis;
+                updateAnalysisUI();
+            }
+            break;
+    }
+});
+
+console.log('🔐 Digital Footprint Eraser: Popup script loaded');
+console.log('🎨 UI: Ready for user interaction');
+console.log('📡 Communication: Connected to background script');

@@ -1,5 +1,7 @@
 # 🚀 DigitalShield Pro - Complete Deployment Guide
 
+> **Status note:** This document describes plans and design ideas. It is not a description of what the code does today, and figures, certifications or compliance claims in it are not verified. See README.md for what currently works.
+
 This guide provides step-by-step instructions for deploying your fully functional DigitalShield Pro cybersecurity suite.
 
 ---
@@ -135,7 +137,7 @@ Your repository should contain these files:
 digital-footprint-eraser/
 ├── index.html                 # Main application file
 ├── README.md                  # Project documentation
-├── LICENSE                    # MIT License
+├── LICENSE                    # Proprietary, all rights reserved
 ├── .gitignore                # Git exclusions
 ├── SECURITY.md               # Security policy
 ├── CONTRIBUTING.md           # Contribution guidelines

@@ -343,7 +343,7 @@ Your contributions make DigitalShield Pro better for everyone. Whether you're:
 
 ## 📄 **License**
 
-By contributing, you agree that your contributions will be licensed under the MIT License.
+This project is proprietary to Sai Seva LLC. Outside contributions are accepted only with prior written agreement, and by contributing you agree that Sai Seva LLC owns the rights to your contribution.
 
 ---
 

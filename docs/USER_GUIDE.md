@@ -1,5 +1,7 @@
 # User Guide
 
+> **Status note:** This document describes plans and design ideas. It is not a description of what the code does today, and figures, certifications or compliance claims in it are not verified. See README.md for what currently works.
+
 **Digital Footprint Eraser - Complete User Manual**  
 *Version 1.0 - July 2025*
 
@@ -323,7 +325,7 @@ Each failed category adds one risk factor:
 ### What's Safe
 ✅ All processing happens locally in your browser  
 ✅ No data transmitted to external servers  
-✅ Open source code available for inspection  
+✅ Source code visible for review  
 ✅ No registration or accounts required
 
 ### Potential Limitations

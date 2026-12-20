@@ -2,77 +2,62 @@
   "manifest_version": 3,
   "name": "Digital Footprint Eraser",
   "version": "1.0.0",
-  "description": "Ultimate privacy protection - Remove cookies, data brokers, and optimize social media privacy. 100% local processing.",
-  "author": "Digital Footprint Eraser Team",
+  "description": "Blocks common trackers, clears cookies for a site and for known ad and analytics domains, and shows what a page stores. Runs locally in your browser.",
+  "author": "Digital Footprint Eraser",
   "homepage_url": "https://github.com/northleaf-studio/digital-footprint-eraser",
-  
   "permissions": [
     "storage",
     "cookies",
     "tabs",
     "activeTab",
     "scripting",
-    "background",
     "notifications",
     "contextMenus",
-    "history",
-    "downloads"
+    "alarms",
+    "declarativeNetRequest"
   ],
-  
   "host_permissions": [
     "<all_urls>"
   ],
-  
   "optional_permissions": [
     "browsingData",
     "privacy",
     "webNavigation"
   ],
-  
   "background": {
-    "service_worker": "extension/background.js",
-    "type": "module"
+    "service_worker": "background.js"
   },
-  
   "action": {
-    "default_popup": "extension/popup.html",
+    "default_popup": "popup.html",
     "default_title": "Digital Footprint Eraser",
     "default_icon": {
-      "16": "assets/images/icon-16x16.png",
-      "32": "assets/images/icon-32x32.png",
-      "48": "assets/images/icon-48x48.png",
-      "128": "assets/images/icon-128x128.png"
+      "16": "icons/icon-16.png",
+      "32": "icons/icon-32.png",
+      "48": "icons/icon-48.png",
+      "128": "icons/icon-128.png"
     }
   },
-  
   "icons": {
-    "16": "assets/images/icon-16x16.png",
-    "32": "assets/images/icon-32x32.png",
-    "48": "assets/images/icon-48x48.png",
-    "128": "assets/images/icon-128x128.png"
+    "16": "icons/icon-16.png",
+    "32": "icons/icon-32.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
   },
-  
   "content_scripts": [
     {
-      "matches": ["<all_urls>"],
-      "js": ["extension/content.js"],
-      "css": ["extension/content.css"],
+      "matches": [
+        "<all_urls>"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "css": [
+        "content.css"
+      ],
       "run_at": "document_start",
       "all_frames": false
     }
   ],
-  
-  "web_accessible_resources": [
-    {
-      "resources": [
-        "assets/js/footprint-scanner.js",
-        "assets/js/cookie-cleaner.js",
-        "assets/data/data-brokers.json"
-      ],
-      "matches": ["<all_urls>"]
-    }
-  ],
-  
   "commands": {
     "quick-cleanup": {
       "suggested_key": {
@@ -96,30 +81,21 @@
       "description": "Toggle privacy protection on/off"
     }
   },
-  
   "options_ui": {
-    "page": "extension/options.html",
+    "page": "options.html",
     "open_in_tab": true
   },
-  
-  "side_panel": {
-    "default_path": "extension/sidepanel.html"
-  },
-  
   "declarative_net_request": {
     "rule_resources": [
       {
         "id": "privacy_rules",
         "enabled": true,
-        "path": "extension/rules.json"
+        "path": "rules.json"
       }
     ]
   },
-  
   "content_security_policy": {
     "extension_pages": "script-src 'self'; object-src 'self'; worker-src 'self'"
   },
-  
-  "minimum_chrome_version": "88",
-  "minimum_edge_version": "88"
+  "minimum_chrome_version": "88"
 }

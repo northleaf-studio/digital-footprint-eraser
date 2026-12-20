@@ -122,7 +122,7 @@ Since you already have an account that shows "Email not confirmed":
 
 ### **Option A: Use the Test Page**
 1. **Go to:** https://northleaf-studio.github.io/digital-footprint-eraser/email-test.html
-2. **Enter your email** (bharathk9339@gmail.com)
+2. **Enter your email** (the email you signed up with)
 3. **Click "Resend Verification Email"**
 4. **Check email and click the new link**
 

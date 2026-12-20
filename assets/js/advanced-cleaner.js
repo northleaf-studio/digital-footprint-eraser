@@ -224,13 +224,13 @@ class AdvancedCookieCleaner {
             leaks.push(...webrtcLeaks);
 
             // Apply privacy protections
-            const protected = await this.applyPrivacyProtections(leaks);
-            result.trackersBlocked += protected;
+            const protectedCount = await this.applyPrivacyProtections(leaks);
+            result.trackersBlocked += protectedCount;
 
             result.cleanupSummary.push({
                 category: 'Privacy Leaks',
                 detected: leaks.length,
-                blocked: protected
+                blocked: protectedCount
             });
 
         } catch (error) {
@@ -882,7 +882,7 @@ class AdvancedCookieCleaner {
      * Apply privacy protections
      */
     static async applyPrivacyProtections(leaks) {
-        let protected = 0;
+        let protectedCount = 0;
 
         for (const leak of leaks) {
             try {
@@ -892,7 +892,7 @@ class AdvancedCookieCleaner {
                         const forms = document.querySelectorAll('form');
                         forms.forEach(form => {
                             form.autocomplete = 'off';
-                            protected++;
+                            protectedCount++;
                         });
                         break;
 
@@ -901,14 +901,14 @@ class AdvancedCookieCleaner {
                         const passwordFields = document.querySelectorAll('input[type="password"]');
                         passwordFields.forEach(field => {
                             field.autocomplete = 'new-password';
-                            protected++;
+                            protectedCount++;
                         });
                         break;
 
                     case 'Canvas Fingerprinting Potential':
                         // Add noise to canvas operations (advanced technique)
                         this.addCanvasNoise();
-                        protected++;
+                        protectedCount++;
                         break;
 
                     default:
@@ -921,7 +921,7 @@ class AdvancedCookieCleaner {
             }
         }
 
-        return protected;
+        return protectedCount;
     }
 
     /**

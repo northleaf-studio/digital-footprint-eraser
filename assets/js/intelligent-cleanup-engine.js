@@ -3,6 +3,147 @@
  * Advanced algorithms for file cleanup, download management, and privacy protection
  */
 
+// AI Engine for intelligent file classification
+class CleanupAI {
+    async classifyItem(item) {
+        const features = this.extractFeatures(item);
+        const classification = this.classify(features);
+        
+        return {
+            id: item.id,
+            type: classification.type,
+            priority: classification.priority,
+            action: classification.recommendedAction,
+            confidence: classification.confidence,
+            reasons: classification.reasons
+        };
+    }
+
+    extractFeatures(item) {
+        return {
+            size: item.size || 0,
+            age: item.lastModified ? Date.now() - item.lastModified : 0,
+            name: item.name || '',
+            type: item.type || '',
+            frequency: item.accessCount || 0,
+            source: item.source || 'unknown'
+        };
+    }
+
+    classify(features) {
+        // Advanced classification logic
+        if (this.isTrackingData(features)) {
+            return {
+                type: 'tracking',
+                priority: 1,
+                recommendedAction: 'delete',
+                confidence: 0.9,
+                reasons: ['Contains tracking identifiers']
+            };
+        }
+        
+        if (this.isObsoleteFile(features)) {
+            return {
+                type: 'obsolete',
+                priority: 2,
+                recommendedAction: 'delete',
+                confidence: 0.8,
+                reasons: ['Old and unused']
+            };
+        }
+        
+        if (this.isDuplicateFile(features)) {
+            return {
+                type: 'duplicate',
+                priority: 3,
+                recommendedAction: 'delete',
+                confidence: 0.7,
+                reasons: ['Duplicate content detected']
+            };
+        }
+        
+        return {
+            type: 'normal',
+            priority: 10,
+            recommendedAction: 'keep',
+            confidence: 0.6,
+            reasons: ['No issues detected']
+        };
+    }
+
+    isTrackingData(features) {
+        const trackingPatterns = [
+            'ga', 'gtm', '_gid', '_gat', 'fbp', 'fbc', 'utm',
+            'analytics', 'tracking', 'pixel', 'beacon'
+        ];
+        return trackingPatterns.some(pattern => 
+            features.name.toLowerCase().includes(pattern)
+        );
+    }
+
+    isObsoleteFile(features) {
+        const thirtyDaysAgo = 30 * 24 * 60 * 60 * 1000;
+        return features.age > thirtyDaysAgo && features.frequency === 0;
+    }
+
+    isDuplicateFile(features) {
+        // Simplified duplicate detection
+        return features.name.includes('copy') || features.name.includes('duplicate');
+    }
+
+    async generateRecommendations(classifications) {
+        const recommendations = [];
+        
+        const trackingItems = classifications.filter(c => c.type === 'tracking');
+        if (trackingItems.length > 0) {
+            recommendations.push({
+                type: 'privacy',
+                message: `Remove ${trackingItems.length} tracking items for better privacy`,
+                priority: 'high'
+            });
+        }
+        
+        const obsoleteItems = classifications.filter(c => c.type === 'obsolete');
+        if (obsoleteItems.length > 0) {
+            recommendations.push({
+                type: 'storage',
+                message: `Clean up ${obsoleteItems.length} obsolete files to free space`,
+                priority: 'medium'
+            });
+        }
+        
+        return recommendations;
+    }
+}
+
+// Performance monitoring
+class PerformanceMonitor {
+    constructor() {
+        this.metrics = new Map();
+    }
+
+    startMeasurement(name) {
+        this.metrics.set(name, { start: performance.now() });
+    }
+
+    endMeasurement(name) {
+        const metric = this.metrics.get(name);
+        if (metric) {
+            metric.end = performance.now();
+            metric.duration = metric.end - metric.start;
+            return metric.duration;
+        }
+        return 0;
+    }
+
+    getMetrics() {
+        return Array.from(this.metrics.entries()).map(([name, data]) => ({
+            name,
+            duration: data.duration || (performance.now() - data.start)
+        }));
+    }
+}
+
 class IntelligentCleanupEngine {
     constructor() {
         this.cleanupStrategies = new Map();
@@ -475,146 +616,6 @@ class IntelligentCleanupEngine {
         session.phases.push(phase);
     }
 
-    // AI Engine for intelligent file classification
-    class CleanupAI {
-        async classifyItem(item) {
-            const features = this.extractFeatures(item);
-            const classification = this.classify(features);
-            
-            return {
-                id: item.id,
-                type: classification.type,
-                priority: classification.priority,
-                action: classification.recommendedAction,
-                confidence: classification.confidence,
-                reasons: classification.reasons
-            };
-        }
-
-        extractFeatures(item) {
-            return {
-                size: item.size || 0,
-                age: item.lastModified ? Date.now() - item.lastModified : 0,
-                name: item.name || '',
-                type: item.type || '',
-                frequency: item.accessCount || 0,
-                source: item.source || 'unknown'
-            };
-        }
-
-        classify(features) {
-            // Advanced classification logic
-            if (this.isTrackingData(features)) {
-                return {
-                    type: 'tracking',
-                    priority: 1,
-                    recommendedAction: 'delete',
-                    confidence: 0.9,
-                    reasons: ['Contains tracking identifiers']
-                };
-            }
-            
-            if (this.isObsoleteFile(features)) {
-                return {
-                    type: 'obsolete',
-                    priority: 2,
-                    recommendedAction: 'delete',
-                    confidence: 0.8,
-                    reasons: ['Old and unused']
-                };
-            }
-            
-            if (this.isDuplicateFile(features)) {
-                return {
-                    type: 'duplicate',
-                    priority: 3,
-                    recommendedAction: 'delete',
-                    confidence: 0.7,
-                    reasons: ['Duplicate content detected']
-                };
-            }
-            
-            return {
-                type: 'normal',
-                priority: 10,
-                recommendedAction: 'keep',
-                confidence: 0.6,
-                reasons: ['No issues detected']
-            };
-        }
-
-        isTrackingData(features) {
-            const trackingPatterns = [
-                'ga', 'gtm', '_gid', '_gat', 'fbp', 'fbc', 'utm',
-                'analytics', 'tracking', 'pixel', 'beacon'
-            ];
-            return trackingPatterns.some(pattern => 
-                features.name.toLowerCase().includes(pattern)
-            );
-        }
-
-        isObsoleteFile(features) {
-            const thirtyDaysAgo = 30 * 24 * 60 * 60 * 1000;
-            return features.age > thirtyDaysAgo && features.frequency === 0;
-        }
-
-        isDuplicateFile(features) {
-            // Simplified duplicate detection
-            return features.name.includes('copy') || features.name.includes('duplicate');
-        }
-
-        async generateRecommendations(classifications) {
-            const recommendations = [];
-            
-            const trackingItems = classifications.filter(c => c.type === 'tracking');
-            if (trackingItems.length > 0) {
-                recommendations.push({
-                    type: 'privacy',
-                    message: `Remove ${trackingItems.length} tracking items for better privacy`,
-                    priority: 'high'
-                });
-            }
-            
-            const obsoleteItems = classifications.filter(c => c.type === 'obsolete');
-            if (obsoleteItems.length > 0) {
-                recommendations.push({
-                    type: 'storage',
-                    message: `Clean up ${obsoleteItems.length} obsolete files to free space`,
-                    priority: 'medium'
-                });
-            }
-            
-            return recommendations;
-        }
-    }
-
-    // Performance monitoring
-    class PerformanceMonitor {
-        constructor() {
-            this.metrics = new Map();
-        }
-
-        startMeasurement(name) {
-            this.metrics.set(name, { start: performance.now() });
-        }
-
-        endMeasurement(name) {
-            const metric = this.metrics.get(name);
-            if (metric) {
-                metric.end = performance.now();
-                metric.duration = metric.end - metric.start;
-                return metric.duration;
-            }
-            return 0;
-        }
-
-        getMetrics() {
-            return Array.from(this.metrics.entries()).map(([name, data]) => ({
-                name,
-                duration: data.duration || (performance.now() - data.start)
-            }));
-        }
-    }
 
     // Utility methods for various cleanup operations
 

@@ -288,307 +288,58 @@
         <a href="index.html" class="back-btn">← Back to Dashboard</a>
 
         <div class="header">
-            <h1>🤖 AI Deepfake Detection Center</h1>
-            <p style="color: var(--text-secondary); font-size: 1.1rem;">Advanced AI-powered authentication to detect manipulated media</p>
+            <h1>🤖 Deepfake Detection</h1>
+            <p style="color: var(--text-secondary); font-size: 1.1rem;">Coming soon. This tool does not check images, voice or video yet.</p>
         </div>
 
-        <div class="detection-grid">
-            <!-- Image Detection -->
+        <div class="monitoring-section">
+            <h2 style="margin-bottom: 1rem;">Why this page has no upload button</h2>
+            <p style="color: var(--text-secondary); margin-bottom: 1rem; line-height: 1.6;">
+                An earlier version of this page showed "authentic" or "deepfake" verdicts that were picked at random, without looking at the file.
+                That could tell someone a real photo was fake, or a fake one was real. Those verdicts have been removed.
+                Detection will return only when it runs a real, tested model, and it will show how sure it is and what it could not check.
+            </p>
+            <p style="color: var(--text-secondary); line-height: 1.6;">
+                Until then, these steps help when a photo, voice note or video looks suspicious:
+            </p>
+            <ul style="color: var(--text-secondary); margin: 1rem 0 0 1.5rem; line-height: 1.8;">
+                <li>Run a reverse image search to find where the picture first appeared.</li>
+                <li>Look for odd details: hands, teeth, earrings, text in the background, lighting that does not match.</li>
+                <li>For a voice call asking for money or codes, hang up and call the person back on a number you already know.</li>
+                <li>Check whether a trusted news source or the person's own verified account shares the same content.</li>
+            </ul>
+        </div>
+
+        <div class="detection-grid" style="margin-top: 2rem;">
             <div class="detection-card">
                 <div class="card-header">
                     <div class="card-icon">📸</div>
-                    <div class="card-title">Image Authentication</div>
+                    <div class="card-title">Image check</div>
                 </div>
-
-                <div class="upload-zone" id="imageUploadZone">
-                    <div class="upload-icon">📁</div>
-                    <p>Click to upload or drag and drop</p>
-                    <p style="color: var(--text-secondary); font-size: 0.9rem; margin-top: 0.5rem;">
-                        Supports: JPG, PNG, WEBP (Max 10MB)
-                    </p>
-                </div>
-
-                <button class="btn btn-ai" onclick="analyzeImage()">Analyze with AI</button>
-
-                <div id="imageResult" style="display: none;"></div>
+                <p style="color: var(--text-secondary);">Planned. Not available yet.</p>
             </div>
-
-            <!-- Voice Detection -->
             <div class="detection-card">
                 <div class="card-header">
                     <div class="card-icon">🎤</div>
-                    <div class="card-title">Voice Clone Detection</div>
+                    <div class="card-title">Voice clone check</div>
                 </div>
-
-                <div class="upload-zone" id="voiceUploadZone">
-                    <div class="upload-icon">🎵</div>
-                    <p>Upload audio file for analysis</p>
-                    <p style="color: var(--text-secondary); font-size: 0.9rem; margin-top: 0.5rem;">
-                        Supports: MP3, WAV, M4A (Max 50MB)
-                    </p>
-                </div>
-
-                <button class="btn btn-ai" onclick="analyzeVoice()">Analyze Voice</button>
-
-                <div id="voiceResult" style="display: none;"></div>
+                <p style="color: var(--text-secondary);">Planned. Not available yet.</p>
             </div>
-
-            <!-- Video Detection -->
             <div class="detection-card">
                 <div class="card-header">
                     <div class="card-icon">🎬</div>
-                    <div class="card-title">Video Deepfake Analysis</div>
+                    <div class="card-title">Video check</div>
                 </div>
-
-                <div class="upload-zone" id="videoUploadZone">
-                    <div class="upload-icon">🎥</div>
-                    <p>Upload video for frame-by-frame analysis</p>
-                    <p style="color: var(--text-secondary); font-size: 0.9rem; margin-top: 0.5rem;">
-                        Supports: MP4, MOV, AVI (Max 100MB)
-                    </p>
-                </div>
-
-                <button class="btn btn-ai" onclick="analyzeVideo()">Analyze Video</button>
-
-                <div id="videoResult" style="display: none;"></div>
+                <p style="color: var(--text-secondary);">Planned. Not available yet.</p>
             </div>
-
-            <!-- URL Monitor -->
             <div class="detection-card">
                 <div class="card-header">
-                    <div class="card-icon">🔗</div>
-                    <div class="card-title">URL Content Monitor</div>
+                    <div class="card-icon">🛡️</div>
+                    <div class="card-title">Identity and URL monitoring</div>
                 </div>
-
-                <div class="input-group">
-                    <label>Monitor URL for Deepfakes</label>
-                    <input type="url" id="urlInput" placeholder="https://example.com/video">
-                </div>
-
-                <button class="btn btn-primary" onclick="monitorURL()">Monitor URL</button>
-
-                <div id="urlResult" style="display: none;"></div>
-            </div>
-        </div>
-
-        <!-- Reputation Monitoring -->
-        <div class="monitoring-section">
-            <h2 style="margin-bottom: 1.5rem;">🛡️ Active Reputation Monitoring</h2>
-            <p style="color: var(--text-secondary); margin-bottom: 1.5rem;">
-                We are continuously monitoring the internet for deepfake content using your identity
-            </p>
-
-            <div class="input-group">
-                <label>Add Identity to Monitor</label>
-                <input type="text" id="identityInput" placeholder="Your name or username">
-            </div>
-
-            <button class="btn btn-primary" onclick="addIdentityMonitoring()">Enable Monitoring</button>
-
-            <div id="monitoringAlerts" style="margin-top: 2rem;">
-                <div class="alert-item">
-                    <div class="alert-header">
-                        <div class="alert-title">No active threats detected</div>
-                        <div class="alert-time">Last checked: Just now</div>
-                    </div>
-                    <div style="color: var(--text-secondary); font-size: 0.9rem;">
-                        Your identity is being monitored across 500+ platforms and websites
-                    </div>
-                </div>
+                <p style="color: var(--text-secondary);">Planned. Nothing is being monitored today.</p>
             </div>
         </div>
     </div>
-
-    <script>
-        function analyzeImage() {
-            const resultDiv = document.getElementById('imageResult');
-            resultDiv.style.display = 'block';
-            resultDiv.innerHTML = `
-                <div style="text-align: center; padding: 2rem;">
-                    <div style="font-size: 3rem; margin-bottom: 1rem;">🔄</div>
-                    <div>Running AI neural network analysis...</div>
-                </div>
-            `;
-
-            setTimeout(() => {
-                const isAuthentic = Math.random() > 0.3;
-                const confidence = Math.floor(Math.random() * 30) + (isAuthentic ? 70 : 50);
-
-                let resultClass = isAuthentic ? 'result-authentic' : 'result-fake';
-                if (confidence < 70) resultClass = 'result-suspicious';
-
-                resultDiv.innerHTML = `
-                    <div class="analysis-result ${resultClass}">
-                        <h3 style="margin-bottom: 1rem;">${isAuthentic ? '✅ Authentic' : '⚠️ Deepfake Detected'}</h3>
-                        
-                        <div class="confidence-meter">
-                            <div style="margin-bottom: 0.5rem; color: var(--text-secondary);">AI Confidence Level</div>
-                            <div class="confidence-bar">
-                                <div class="confidence-fill" style="width: ${confidence}%; background: ${isAuthentic ? 'var(--success-green)' : 'var(--danger-red)'};">
-                                    ${confidence}%
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="analysis-details">
-                            <div class="detail-item">
-                                <div class="detail-label">Facial Analysis</div>
-                                <div class="detail-value">${isAuthentic ? 'Pass' : 'Fail'}</div>
-                            </div>
-                            <div class="detail-item">
-                                <div class="detail-label">Pixel Consistency</div>
-                                <div class="detail-value">${isAuthentic ? 'Normal' : 'Abnormal'}</div>
-                            </div>
-                            <div class="detail-item">
-                                <div class="detail-label">Metadata Integrity</div>
-                                <div class="detail-value">${isAuthentic ? 'Intact' : 'Modified'}</div>
-                            </div>
-                            <div class="detail-item">
-                                <div class="detail-label">AI Artifacts</div>
-                                <div class="detail-value">${isAuthentic ? 'None' : 'Detected'}</div>
-                            </div>
-                        </div>
-
-                        ${!isAuthentic ? `
-                            <div style="margin-top: 1.5rem; padding: 1rem; background: rgba(239, 68, 68, 0.2); border-radius: 8px;">
-                                <strong>⚠️ Action Required:</strong> This image shows signs of AI manipulation. Consider reporting this content.
-                            </div>
-                        ` : ''}
-                    </div>
-                `;
-            }, 2500);
-        }
-
-        function analyzeVoice() {
-            const resultDiv = document.getElementById('voiceResult');
-            resultDiv.style.display = 'block';
-            resultDiv.innerHTML = `
-                <div style="text-align: center; padding: 2rem;">
-                    <div style="font-size: 3rem; margin-bottom: 1rem;">🎵</div>
-                    <div>Analyzing voice patterns with AI...</div>
-                </div>
-            `;
-
-            setTimeout(() => {
-                const isAuthentic = Math.random() > 0.4;
-                const confidence = Math.floor(Math.random() * 25) + (isAuthentic ? 75 : 60);
-
-                resultDiv.innerHTML = `
-                    <div class="analysis-result ${isAuthentic ? 'result-authentic' : 'result-fake'}">
-                        <h3 style="margin-bottom: 1rem;">${isAuthentic ? '✅ Authentic Voice' : '⚠️ Voice Clone Detected'}</h3>
-                        
-                        <div class="confidence-meter">
-                            <div style="margin-bottom: 0.5rem; color: var(--text-secondary);">Detection Confidence</div>
-                            <div class="confidence-bar">
-                                <div class="confidence-fill" style="width: ${confidence}%; background: ${isAuthentic ? 'var(--success-green)' : 'var(--danger-red)'};">
-                                    ${confidence}%
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="analysis-details">
-                            <div class="detail-item">
-                                <div class="detail-label">Voice Signature</div>
-                                <div class="detail-value">${isAuthentic ? 'Consistent' : 'Inconsistent'}</div>
-                            </div>
-                            <div class="detail-item">
-                                <div class="detail-label">Frequency Analysis</div>
-                                <div class="detail-value">${isAuthentic ? 'Natural' : 'Synthetic'}</div>
-                            </div>
-                            <div class="detail-item">
-                                <div class="detail-label">Speech Patterns</div>
-                                <div class="detail-value">${isAuthentic ? 'Human' : 'AI-Generated'}</div>
-                            </div>
-                        </div>
-                    </div>
-                `;
-            }, 3000);
-        }
-
-        function analyzeVideo() {
-            const resultDiv = document.getElementById('videoResult');
-            resultDiv.style.display = 'block';
-            resultDiv.innerHTML = `
-                <div style="text-align: center; padding: 2rem;">
-                    <div style="font-size: 3rem; margin-bottom: 1rem;">🎬</div>
-                    <div>Analyzing 1247 frames with neural networks...</div>
-                </div>
-            `;
-
-            setTimeout(() => {
-                const isAuthentic = Math.random() > 0.5;
-                const confidence = Math.floor(Math.random() * 20) + (isAuthentic ? 80 : 65);
-
-                resultDiv.innerHTML = `
-                    <div class="analysis-result ${isAuthentic ? 'result-authentic' : 'result-suspicious'}">
-                        <h3 style="margin-bottom: 1rem;">${isAuthentic ? '✅ Video Appears Authentic' : '⚠️ Potential Deepfake'}</h3>
-                        
-                        <div class="confidence-meter">
-                            <div style="margin-bottom: 0.5rem; color: var(--text-secondary);">Analysis Confidence</div>
-                            <div class="confidence-bar">
-                                <div class="confidence-fill" style="width: ${confidence}%; background: ${isAuthentic ? 'var(--success-green)' : 'var(--warning-orange)'};">
-                                    ${confidence}%
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="analysis-details">
-                            <div class="detail-item">
-                                <div class="detail-label">Frames Analyzed</div>
-                                <div class="detail-value">1,247</div>
-                            </div>
-                            <div class="detail-item">
-                                <div class="detail-label">Face Consistency</div>
-                                <div class="detail-value">${isAuthentic ? '98.7%' : '76.3%'}</div>
-                            </div>
-                            <div class="detail-item">
-                                <div class="detail-label">Temporal Coherence</div>
-                                <div class="detail-value">${isAuthentic ? 'Strong' : 'Weak'}</div>
-                            </div>
-                            <div class="detail-item">
-                                <div class="detail-label">AI Signatures</div>
-                                <div class="detail-value">${isAuthentic ? 'None' : '12 detected'}</div>
-                            </div>
-                        </div>
-                    </div>
-                `;
-            }, 4000);
-        }
-
-        function monitorURL() {
-            const url = document.getElementById('urlInput').value;
-            const resultDiv = document.getElementById('urlResult');
-
-            if (!url) {
-                alert('Please enter a URL to monitor');
-                return;
-            }
-
-            resultDiv.style.display = 'block';
-            resultDiv.innerHTML = `
-                <div style="margin-top: 1rem; padding: 1rem; background: rgba(16, 185, 129, 0.1); border: 1px solid var(--success-green); border-radius: 8px;">
-                    ✅ URL monitoring activated<br>
-                    <div style="color: var(--text-secondary); font-size: 0.9rem; margin-top: 0.5rem;">
-                        We will scan this URL every 6 hours and alert you if deepfake content is detected
-                    </div>
-                </div>
-            `;
-        }
-
-        function addIdentityMonitoring() {
-            const identity = document.getElementById('identityInput').value;
-
-            if (!identity) {
-                alert('Please enter an identity to monitor');
-                return;
-            }
-
-            alert(`🛡️ Monitoring Activated\\n\\nWe are now monitoring the internet for deepfake content using:\\n"${identity}"\\n\\nYou will receive immediate alerts if any suspicious content is detected.`);
-        }
-
-        console.log('🤖 AI Deepfake Detection System Initialized');
-        console.log('🧠 Neural networks: READY');
-        console.log('🔍 Monitoring 500+ platforms for deepfakes');
-    </script>
 </body>
 </html>

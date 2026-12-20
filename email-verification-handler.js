@@ -152,19 +152,19 @@ class EmailVerificationHandler {
             <div style="font-size: 1.3rem; font-weight: bold; margin-bottom: 1rem;">
                 Verification Failed
             </div>
-            <div style="margin-bottom: 1rem; font-size: 0.9rem;">
-                ${message}
-            </div>
-            <button onclick="this.parentElement.remove(); window.location.href='email-test.html';" style="
+            <div class="verification-error-message" style="margin-bottom: 1rem; font-size: 0.9rem;"></div>
+            <button onclick="this.parentElement.remove(); window.location.href='auth.html';" style="
                 background: rgba(255,255,255,0.2);
                 border: 1px solid white;
                 color: white;
                 padding: 0.5rem 1rem;
                 border-radius: 4px;
                 cursor: pointer;
-            ">Test Email System</button>
+            ">Sign In or Resend Email</button>
         `;
         
+        // The message can come from the page address, so it is set as plain text, never as HTML.
+        notification.querySelector('.verification-error-message').textContent = message;
         document.body.appendChild(notification);
     }
 

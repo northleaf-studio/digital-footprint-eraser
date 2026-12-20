@@ -306,7 +306,7 @@
 
         <div class="header">
             <h1>🔍 Social Media Privacy Auditor</h1>
-            <p style="color: var(--text-secondary); font-size: 1.1rem;">Comprehensive privacy analysis across all major social platforms</p>
+            <p style="color: var(--text-secondary); font-size: 1.1rem;">A checklist of common privacy settings to review on each platform. The issues and scores below are a starting guide, not a scan of your accounts: this page cannot sign in to or change your social media accounts.</p>
         </div>
 
         <div class="summary-card">
@@ -322,11 +322,11 @@
                 </div>
                 <div class="summary-stat">
                     <div class="stat-number" style="color: var(--success-green);" id="avgScore">0</div>
-                    <div class="stat-label">Avg Privacy Score</div>
+                    <div class="stat-label">Avg Guide Score</div>
                 </div>
                 <div class="summary-stat">
                     <div class="stat-number" style="color: var(--primary-violet);" id="platformsScanned">0</div>
-                    <div class="stat-label">Platforms Scanned</div>
+                    <div class="stat-label">Platforms Listed</div>
                 </div>
             </div>
         </div>
@@ -367,8 +367,8 @@
                     </div>
                 </div>
 
-                <button class="btn btn-scan" onclick="scanPlatform('linkedin')">Deep Scan</button>
-                <button class="btn btn-fix" onclick="fixIssues('linkedin')">Auto-Fix Issues</button>
+                <button class="btn btn-scan" onclick="scanPlatform('linkedin')">Open Privacy Settings</button>
+                <button class="btn btn-fix" onclick="fixIssues('linkedin')">I Reviewed These</button>
             </div>
 
             <!-- Twitter -->
@@ -406,8 +406,8 @@
                     </div>
                 </div>
 
-                <button class="btn btn-scan" onclick="scanPlatform('twitter')">Deep Scan</button>
-                <button class="btn btn-fix" onclick="fixIssues('twitter')">Auto-Fix Issues</button>
+                <button class="btn btn-scan" onclick="scanPlatform('twitter')">Open Privacy Settings</button>
+                <button class="btn btn-fix" onclick="fixIssues('twitter')">I Reviewed These</button>
             </div>
 
             <!-- Facebook -->
@@ -445,8 +445,8 @@
                     </div>
                 </div>
 
-                <button class="btn btn-scan" onclick="scanPlatform('facebook')">Deep Scan</button>
-                <button class="btn btn-fix" onclick="fixIssues('facebook')">Auto-Fix Issues</button>
+                <button class="btn btn-scan" onclick="scanPlatform('facebook')">Open Privacy Settings</button>
+                <button class="btn btn-fix" onclick="fixIssues('facebook')">I Reviewed These</button>
             </div>
 
             <!-- Instagram -->
@@ -484,8 +484,8 @@
                     </div>
                 </div>
 
-                <button class="btn btn-scan" onclick="scanPlatform('instagram')">Deep Scan</button>
-                <button class="btn btn-fix" onclick="fixIssues('instagram')">Auto-Fix Issues</button>
+                <button class="btn btn-scan" onclick="scanPlatform('instagram')">Open Privacy Settings</button>
+                <button class="btn btn-fix" onclick="fixIssues('instagram')">I Reviewed These</button>
             </div>
         </div>
 
@@ -504,30 +504,39 @@
     </div>
 
     <script>
+        // Official privacy settings pages. This page cannot sign in to or change
+        // your accounts; it opens the right settings page so you can review them.
+        const PRIVACY_PAGES = {
+            linkedin: 'https://www.linkedin.com/mypreferences/d/categories/privacy',
+            twitter: 'https://x.com/settings/privacy_and_safety',
+            facebook: 'https://www.facebook.com/settings?tab=privacy',
+            instagram: 'https://www.instagram.com/accounts/privacy_and_security/'
+        };
+
         function scanPlatform(platform) {
-            alert(`🔍 Deep scanning ${platform}...\\n\\nThis will analyze:\\n✓ Privacy settings\\n✓ Data sharing permissions\\n✓ Third-party connections\\n✓ Historical posts\\n✓ Location data\\n✓ Photo metadata\\n\\nScan will complete in approximately 30 seconds.`);
-            
-            setTimeout(() => {
-                updateStats();
-            }, 1000);
+            const url = PRIVACY_PAGES[platform];
+            if (url) {
+                window.open(url, '_blank', 'noopener,noreferrer');
+            }
         }
 
         function fixIssues(platform) {
-            alert(`🔧 Automatically fixing ${platform} privacy issues...\\n\\n✅ Tightening privacy settings\\n✅ Revoking unnecessary permissions\\n✅ Disabling location tracking\\n✅ Limiting data sharing\\n✅ Updating post visibility\\n\\nChanges applied successfully!`);
-            
+            if (!confirm('Mark the ' + platform + ' checklist as reviewed? Only do this after you have changed the settings yourself in the ' + platform + ' app or website.')) {
+                return;
+            }
             const scoreElement = document.getElementById(platform + 'Score');
             if (scoreElement) {
                 const currentScore = parseInt(scoreElement.querySelector('span').textContent);
                 const newScore = Math.min(currentScore + 25, 95);
                 scoreElement.querySelector('span').textContent = newScore;
-                
+
                 if (newScore >= 70) {
                     scoreElement.className = 'score-circle high';
                 } else if (newScore >= 50) {
                     scoreElement.className = 'score-circle medium';
                 }
             }
-            
+
             updateStats();
         }
 
@@ -549,9 +558,7 @@
 
         window.addEventListener('load', updateStats);
 
-        console.log('🔍 Social Media Privacy Auditor Initialized');
-        console.log('📊 Analyzing privacy across 4 major platforms');
-        console.log('🛡️ Real-time privacy monitoring active');
+        console.log('Social media privacy checklist loaded');
     </script>
 </body>
 </html>

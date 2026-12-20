@@ -83,7 +83,7 @@ spec:
         fsGroup: 1001
       containers:
       - name: digital-footprint-eraser
-        image: bharathk2498/digital-footprint-eraser:v2.0.0
+        image: northleaf-studio/digital-footprint-eraser:v2.0.0
         imagePullPolicy: IfNotPresent
         ports:
         - containerPort: 8080

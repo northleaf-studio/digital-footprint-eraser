@@ -1,5 +1,7 @@
 # Privacy Policy
 
+> **Status note:** This document describes plans and design ideas. It is not a description of what the code does today, and figures, certifications or compliance claims in it are not verified. See README.md for what currently works.
+
 **Digital Footprint Eraser**  
 *Effective Date: July 20, 2025*
 
@@ -20,7 +22,7 @@ Digital Footprint Eraser is built with privacy as the foundational principle. Th
 ✅ **100% Local Processing**: All data analysis and cleanup happens entirely within your browser  
 ✅ **Zero Data Transmission**: Your information never leaves your device  
 ✅ **No External Dependencies**: Core functionality works completely offline  
-✅ **Open Source**: Complete transparency - inspect our code anytime
+✅ **Visible source**: the code can be read in the repository
 
 ## How the Tool Works
 
@@ -99,7 +101,7 @@ All permissions are used exclusively for privacy protection features.
 - Protected by same-origin policy and browser sandboxing
 
 ### Code Integrity
-- Open source code available for audit
+- Source code visible for review
 - No obfuscation or hidden functionality
 - Community-reviewed for security and privacy
 
@@ -143,7 +145,7 @@ This privacy-first approach applies to all users worldwide, including:
 ### Notification of Changes
 - Major changes will be reflected in this document
 - Version date will be updated at the top
-- Open source nature allows community tracking of changes
+- Changes are visible in the repository history
 
 ### No Retroactive Changes
 - Our no-data-collection policy will not change
@@ -152,7 +154,7 @@ This privacy-first approach applies to all users worldwide, including:
 
 ## Contact & Transparency
 
-### Open Source Repository
+### Source Repository
 - GitHub: [northleaf-studio/digital-footprint-eraser](https://github.com/northleaf-studio/digital-footprint-eraser)
 - Submit privacy concerns or questions via GitHub issues
 - Contribute to privacy improvements
@@ -185,7 +187,7 @@ This tool is provided as-is for privacy enhancement. Users are responsible for:
 
 - 🔒 **Zero data collection** - We literally cannot see your data
 - 🏠 **Local processing** - Everything happens on your device  
-- 🔍 **Full transparency** - Open source code for complete visibility
+- 🔍 **Transparency** - source code visible in the repository
 - 🛡️ **Privacy by design** - Built to enhance, not compromise, your privacy
 
 This privacy policy reflects our commitment to building tools that truly serve user privacy rather than exploit it.

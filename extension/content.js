@@ -21,7 +21,9 @@ let privacyProtection = {
 const PROTECTION_CONFIG = {
     blockTrackers: true,
     removeSocialWidgets: true,
-    preventFingerprinting: true,
+    // Off: content scripts run in an isolated world, so overriding canvas,
+    // WebGL or navigator here never reached the page's own scripts.
+    preventFingerprinting: false,
     clearCookiesAutomatically: false,
     blockTrackingPixels: true,
     enhancedMode: false
@@ -44,7 +46,6 @@ const PROTECTION_CONFIG = {
         'privacyProtectionEnabled',
         'blockTrackers',
         'removeSocialWidgets',
-        'preventFingerprinting',
         'enhancedMode'
     ]).then(settings => {
         Object.assign(PROTECTION_CONFIG, settings);
@@ -189,4 +190,491 @@ function removeSocialWidgets() {
         // Generic social
         '[class*="social-share"]', '[class*="share-button"]',
         '[data-social]', '[class*="addthis"]', '[class*="sharethis"]'
-    ];\n    \n    socialSelectors.forEach(selector => {\n        try {\n            const elements = document.querySelectorAll(selector);\n            elements.forEach(element => {\n                // Check if it's actually a tracking widget\n                if (isTrackingWidget(element)) {\n                    console.log('🚫 Removed social widget:', selector);\n                    element.remove();\n                    widgetsRemoved++;\n                }\n            });\n        } catch (error) {\n            console.warn('Error removing social widget:', error);\n        }\n    });\n    \n    privacyProtection.socialWidgetsRemoved += widgetsRemoved;\n    \n    if (widgetsRemoved > 0) {\n        console.log(`✅ Removed ${widgetsRemoved} social widgets`);\n    }\n}\n\n/**\n * Check if element is a tracking widget\n */\nfunction isTrackingWidget(element) {\n    const trackingIndicators = [\n        'track', 'analytics', 'pixel', 'beacon',\n        'facebook.com', 'twitter.com', 'linkedin.com',\n        'google-analytics', 'gtm', 'fbevents'\n    ];\n    \n    const elementText = element.outerHTML.toLowerCase();\n    return trackingIndicators.some(indicator => elementText.includes(indicator));\n}\n\n/**\n * Block tracking scripts from loading\n */\nfunction blockTrackingScripts() {\n    console.log('🚫 Setting up script blocking...');\n    \n    // List of tracking domains to block\n    const trackingDomains = [\n        'google-analytics.com',\n        'googletagmanager.com',\n        'googlesyndication.com',\n        'doubleclick.net',\n        'facebook.com/tr/',\n        'connect.facebook.net',\n        'twitter.com/i/adsct',\n        'linkedin.com/insight',\n        'outbrain.com',\n        'taboola.com',\n        'criteo.com',\n        'amazon-adsystem.com',\n        'adsystem.com',\n        'quantserve.com',\n        'scorecardresearch.com'\n    ];\n    \n    // Monitor script elements\n    const scripts = document.querySelectorAll('script[src]');\n    scripts.forEach(script => {\n        const src = script.src.toLowerCase();\n        \n        if (trackingDomains.some(domain => src.includes(domain))) {\n            console.log('🚫 Blocked tracking script:', script.src);\n            script.remove();\n            privacyProtection.trackersBlocked++;\n        }\n    });\n}\n\n/**\n * Set up fingerprinting protection\n */\nfunction setupFingerprintingProtection() {\n    console.log('🔒 Setting up fingerprinting protection...');\n    \n    // Protect Canvas fingerprinting\n    protectCanvas();\n    \n    // Protect WebGL fingerprinting\n    protectWebGL();\n    \n    // Protect Audio fingerprinting\n    protectAudioContext();\n    \n    // Protect font enumeration\n    protectFontEnumeration();\n    \n    // Protect screen/device info\n    protectDeviceInfo();\n}\n\n/**\n * Protect against Canvas fingerprinting\n */\nfunction protectCanvas() {\n    const originalGetImageData = CanvasRenderingContext2D.prototype.getImageData;\n    const originalToDataURL = HTMLCanvasElement.prototype.toDataURL;\n    const originalToBlob = HTMLCanvasElement.prototype.toBlob;\n    \n    // Override getImageData\n    CanvasRenderingContext2D.prototype.getImageData = function(...args) {\n        console.log('🛡️ Canvas fingerprinting attempt blocked');\n        privacyProtection.fingerprinting.canvasBlocked++;\n        \n        // Return slightly modified data to break fingerprinting\n        const imageData = originalGetImageData.apply(this, args);\n        if (imageData && imageData.data) {\n            // Add noise to break fingerprinting\n            for (let i = 0; i < imageData.data.length; i += 4) {\n                imageData.data[i] += Math.floor(Math.random() * 3) - 1;\n            }\n        }\n        return imageData;\n    };\n    \n    // Override toDataURL\n    HTMLCanvasElement.prototype.toDataURL = function(...args) {\n        console.log('🛡️ Canvas toDataURL fingerprinting blocked');\n        privacyProtection.fingerprinting.canvasBlocked++;\n        \n        // Return modified data\n        const result = originalToDataURL.apply(this, args);\n        return result + Math.random().toString(36).substr(2, 5);\n    };\n    \n    // Override toBlob\n    HTMLCanvasElement.prototype.toBlob = function(callback, ...args) {\n        console.log('🛡️ Canvas toBlob fingerprinting blocked');\n        privacyProtection.fingerprinting.canvasBlocked++;\n        \n        return originalToBlob.call(this, callback, ...args);\n    };\n}\n\n/**\n * Protect against WebGL fingerprinting\n */\nfunction protectWebGL() {\n    const getParameter = WebGLRenderingContext.prototype.getParameter;\n    \n    WebGLRenderingContext.prototype.getParameter = function(parameter) {\n        console.log('🛡️ WebGL fingerprinting attempt blocked');\n        privacyProtection.fingerprinting.webglBlocked++;\n        \n        // Return generic values for fingerprinting parameters\n        switch (parameter) {\n            case this.RENDERER:\n                return 'Generic Renderer';\n            case this.VENDOR:\n                return 'Generic Vendor';\n            case this.VERSION:\n                return 'WebGL 1.0';\n            case this.SHADING_LANGUAGE_VERSION:\n                return 'WebGL GLSL ES 1.0';\n            default:\n                return getParameter.call(this, parameter);\n        }\n    };\n}\n\n/**\n * Protect against Audio fingerprinting\n */\nfunction protectAudioContext() {\n    if (typeof AudioContext !== 'undefined') {\n        const originalCreateAnalyser = AudioContext.prototype.createAnalyser;\n        \n        AudioContext.prototype.createAnalyser = function() {\n            console.log('🛡️ Audio fingerprinting attempt blocked');\n            privacyProtection.fingerprinting.audioBlocked++;\n            \n            const analyser = originalCreateAnalyser.call(this);\n            \n            // Override getByteFrequencyData to add noise\n            const originalGetByteFrequencyData = analyser.getByteFrequencyData;\n            analyser.getByteFrequencyData = function(array) {\n                originalGetByteFrequencyData.call(this, array);\n                // Add noise to break fingerprinting\n                for (let i = 0; i < array.length; i++) {\n                    array[i] += Math.floor(Math.random() * 3) - 1;\n                }\n            };\n            \n            return analyser;\n        };\n    }\n}\n\n/**\n * Protect against font enumeration\n */\nfunction protectFontEnumeration() {\n    // This is more complex and would involve intercepting font-related CSS/DOM operations\n    // For now, we'll just log attempts\n    console.log('🛡️ Font enumeration protection active');\n}\n\n/**\n * Protect device information\n */\nfunction protectDeviceInfo() {\n    // Override navigator properties that can be used for fingerprinting\n    const navigatorOverrides = {\n        hardwareConcurrency: 4, // Generic value\n        deviceMemory: 8, // Generic value\n        platform: 'Win32', // Generic value\n    };\n    \n    Object.keys(navigatorOverrides).forEach(prop => {\n        if (prop in navigator) {\n            try {\n                Object.defineProperty(navigator, prop, {\n                    get: () => {\n                        console.log(`🛡️ Navigator.${prop} fingerprinting blocked`);\n                        return navigatorOverrides[prop];\n                    }\n                });\n            } catch (error) {\n                console.warn(`Could not override navigator.${prop}:`, error);\n            }\n        }\n    });\n}\n\n/**\n * Set up DOM monitoring for new tracking elements\n */\nfunction setupDOMMonitoring() {\n    const observer = new MutationObserver(mutations => {\n        mutations.forEach(mutation => {\n            mutation.addedNodes.forEach(node => {\n                if (node.nodeType === Node.ELEMENT_NODE) {\n                    // Check for new tracking scripts\n                    if (node.tagName === 'SCRIPT' && node.src) {\n                        const src = node.src.toLowerCase();\n                        const trackingDomains = [\n                            'google-analytics', 'facebook.com', 'doubleclick',\n                            'googlesyndication', 'twitter.com', 'linkedin.com'\n                        ];\n                        \n                        if (trackingDomains.some(domain => src.includes(domain))) {\n                            console.log('🚫 Blocked dynamically added tracking script:', node.src);\n                            node.remove();\n                            privacyProtection.trackersBlocked++;\n                        }\n                    }\n                    \n                    // Check for new tracking pixels\n                    if (node.tagName === 'IMG' && \n                        (node.width === 1 || node.height === 1)) {\n                        console.log('🚫 Blocked dynamically added tracking pixel');\n                        node.remove();\n                        privacyProtection.trackersBlocked++;\n                    }\n                    \n                    // Check for social widgets in added nodes\n                    if (PROTECTION_CONFIG.removeSocialWidgets && isTrackingWidget(node)) {\n                        console.log('🚫 Removed dynamically added social widget');\n                        node.remove();\n                        privacyProtection.socialWidgetsRemoved++;\n                    }\n                }\n            });\n        });\n    });\n    \n    observer.observe(document.body, {\n        childList: true,\n        subtree: true\n    });\n    \n    console.log('👀 DOM monitoring active');\n}\n\n/**\n * Set up network request monitoring\n */\nfunction setupNetworkMonitoring() {\n    // Override fetch to monitor network requests\n    const originalFetch = window.fetch;\n    \n    window.fetch = function(...args) {\n        const url = args[0];\n        \n        if (typeof url === 'string') {\n            const trackingDomains = [\n                'google-analytics.com',\n                'facebook.com',\n                'doubleclick.net',\n                'googlesyndication.com'\n            ];\n            \n            if (trackingDomains.some(domain => url.includes(domain))) {\n                console.log('🚫 Blocked tracking request:', url);\n                privacyProtection.trackersBlocked++;\n                \n                // Return empty response\n                return Promise.resolve(new Response('', { status: 204 }));\n            }\n        }\n        \n        return originalFetch.apply(this, args);\n    };\n    \n    console.log('🌐 Network monitoring active');\n}\n\n/**\n * Perform periodic privacy scan\n */\nfunction performPeriodicScan() {\n    if (!privacyProtection.isActive) return;\n    \n    console.log('🔍 Performing periodic privacy scan...');\n    \n    // Re-scan for new tracking elements\n    blockTrackingPixels();\n    \n    if (PROTECTION_CONFIG.removeSocialWidgets) {\n        removeSocialWidgets();\n    }\n    \n    privacyProtection.lastScan = new Date().toISOString();\n    \n    // Report updated statistics\n    reportStatus();\n}\n\n/**\n * Report status to background script\n */\nfunction reportStatus() {\n    chrome.runtime.sendMessage({\n        type: 'contentScriptStatus',\n        data: {\n            url: window.location.href,\n            protection: privacyProtection,\n            timestamp: new Date().toISOString()\n        }\n    }).catch(error => {\n        // Extension context might be invalidated\n        console.warn('Could not report status:', error);\n    });\n}\n\n/**\n * Handle messages from popup/background\n */\nfunction handleMessage(message, sender, sendResponse) {\n    console.log('📨 Content script received message:', message);\n    \n    switch (message.action) {\n        case 'getPageAnalysis':\n            sendResponse({\n                success: true,\n                analysis: analyzeCurrentPage()\n            });\n            break;\n            \n        case 'enableProtection':\n            enablePrivacyProtection();\n            sendResponse({ success: true });\n            break;\n            \n        case 'disableProtection':\n            privacyProtection.isActive = false;\n            sendResponse({ success: true });\n            break;\n            \n        case 'performCleanup':\n            performImmediateCleanup();\n            sendResponse({ success: true, stats: privacyProtection });\n            break;\n            \n        case 'getProtectionStats':\n            sendResponse({ success: true, stats: privacyProtection });\n            break;\n            \n        default:\n            sendResponse({ success: false, error: 'Unknown action' });\n    }\n}\n\n/**\n * Analyze current page for privacy issues\n */\nfunction analyzeCurrentPage() {\n    const analysis = {\n        url: window.location.href,\n        cookies: document.cookie ? document.cookie.split(';').length : 0,\n        localStorage: localStorage.length,\n        sessionStorage: sessionStorage.length,\n        scripts: document.querySelectorAll('script').length,\n        trackingScripts: 0,\n        socialWidgets: 0,\n        trackingPixels: 0,\n        riskScore: 0\n    };\n    \n    // Count tracking scripts\n    const scripts = document.querySelectorAll('script[src]');\n    const trackingDomains = [\n        'google-analytics', 'facebook.com', 'doubleclick',\n        'googlesyndication', 'twitter.com', 'linkedin.com'\n    ];\n    \n    scripts.forEach(script => {\n        if (trackingDomains.some(domain => script.src.includes(domain))) {\n            analysis.trackingScripts++;\n        }\n    });\n    \n    // Count social widgets\n    const socialSelectors = [\n        '[class*=\"facebook\"]', '[class*=\"twitter\"]', '[class*=\"linkedin\"]'\n    ];\n    socialSelectors.forEach(selector => {\n        analysis.socialWidgets += document.querySelectorAll(selector).length;\n    });\n    \n    // Count tracking pixels\n    const images = document.querySelectorAll('img');\n    images.forEach(img => {\n        if (img.width === 1 && img.height === 1) {\n            analysis.trackingPixels++;\n        }\n    });\n    \n    // Calculate risk score\n    analysis.riskScore = (\n        analysis.trackingScripts * 10 +\n        analysis.socialWidgets * 5 +\n        analysis.trackingPixels * 3 +\n        Math.min(analysis.cookies * 2, 20)\n    );\n    \n    return analysis;\n}\n\n/**\n * Perform immediate cleanup\n */\nfunction performImmediateCleanup() {\n    console.log('🧹 Performing immediate cleanup...');\n    \n    blockTrackingPixels();\n    removeSocialWidgets();\n    blockTrackingScripts();\n    \n    // Clear local cookies if enabled\n    if (PROTECTION_CONFIG.clearCookiesAutomatically) {\n        try {\n            document.cookie.split(\";\").forEach(cookie => {\n                const eqPos = cookie.indexOf(\"=\");\n                const name = eqPos > -1 ? cookie.substr(0, eqPos) : cookie;\n                document.cookie = name + \"=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/\";\n            });\n        } catch (error) {\n            console.warn('Could not clear cookies:', error);\n        }\n    }\n    \n    console.log('✅ Immediate cleanup completed');\n}\n\n// Initialize on page load\nif (document.readyState === 'loading') {\n    document.addEventListener('DOMContentLoaded', () => {\n        // Content script already initialized in IIFE\n    });\n} else {\n    // Document already loaded\n    setTimeout(() => {\n        if (privacyProtection.isActive) {\n            performPeriodicScan();\n        }\n    }, 1000);\n}\n\nconsole.log('🔐 Digital Footprint Eraser: Content script loaded and monitoring');\nconsole.log('🛡️ Real-time privacy protection: Active');\nconsole.log('👀 Tracker monitoring: Active');\nconsole.log('🔒 Fingerprinting protection: Active');
+    ];
+    
+    socialSelectors.forEach(selector => {
+        try {
+            const elements = document.querySelectorAll(selector);
+            elements.forEach(element => {
+                // Check if it's actually a tracking widget
+                if (isTrackingWidget(element)) {
+                    console.log('🚫 Removed social widget:', selector);
+                    element.remove();
+                    widgetsRemoved++;
+                }
+            });
+        } catch (error) {
+            console.warn('Error removing social widget:', error);
+        }
+    });
+    
+    privacyProtection.socialWidgetsRemoved += widgetsRemoved;
+    
+    if (widgetsRemoved > 0) {
+        console.log(`✅ Removed ${widgetsRemoved} social widgets`);
+    }
+}
+
+/**
+ * Check if element is a tracking widget
+ */
+function isTrackingWidget(element) {
+    const trackingIndicators = [
+        'track', 'analytics', 'pixel', 'beacon',
+        'facebook.com', 'twitter.com', 'linkedin.com',
+        'google-analytics', 'gtm', 'fbevents'
+    ];
+    
+    const elementText = element.outerHTML.toLowerCase();
+    return trackingIndicators.some(indicator => elementText.includes(indicator));
+}
+
+/**
+ * Block tracking scripts from loading
+ */
+function blockTrackingScripts() {
+    console.log('🚫 Setting up script blocking...');
+    
+    // List of tracking domains to block
+    const trackingDomains = [
+        'google-analytics.com',
+        'googletagmanager.com',
+        'googlesyndication.com',
+        'doubleclick.net',
+        'facebook.com/tr/',
+        'connect.facebook.net',
+        'twitter.com/i/adsct',
+        'linkedin.com/insight',
+        'outbrain.com',
+        'taboola.com',
+        'criteo.com',
+        'amazon-adsystem.com',
+        'adsystem.com',
+        'quantserve.com',
+        'scorecardresearch.com'
+    ];
+    
+    // Monitor script elements
+    const scripts = document.querySelectorAll('script[src]');
+    scripts.forEach(script => {
+        const src = script.src.toLowerCase();
+        
+        if (trackingDomains.some(domain => src.includes(domain))) {
+            console.log('🚫 Blocked tracking script:', script.src);
+            script.remove();
+            privacyProtection.trackersBlocked++;
+        }
+    });
+}
+
+/**
+ * Set up fingerprinting protection
+ */
+function setupFingerprintingProtection() {
+    console.log('🔒 Setting up fingerprinting protection...');
+    
+    // Protect Canvas fingerprinting
+    protectCanvas();
+    
+    // Protect WebGL fingerprinting
+    protectWebGL();
+    
+    // Protect Audio fingerprinting
+    protectAudioContext();
+    
+    // Protect font enumeration
+    protectFontEnumeration();
+    
+    // Protect screen/device info
+    protectDeviceInfo();
+}
+
+/**
+ * Protect against Canvas fingerprinting
+ */
+function protectCanvas() {
+    const originalGetImageData = CanvasRenderingContext2D.prototype.getImageData;
+    const originalToDataURL = HTMLCanvasElement.prototype.toDataURL;
+    const originalToBlob = HTMLCanvasElement.prototype.toBlob;
+    
+    // Override getImageData
+    CanvasRenderingContext2D.prototype.getImageData = function(...args) {
+        console.log('🛡️ Canvas fingerprinting attempt blocked');
+        privacyProtection.fingerprinting.canvasBlocked++;
+        
+        // Return slightly modified data to break fingerprinting
+        const imageData = originalGetImageData.apply(this, args);
+        if (imageData && imageData.data) {
+            // Add noise to break fingerprinting
+            for (let i = 0; i < imageData.data.length; i += 4) {
+                imageData.data[i] += Math.floor(Math.random() * 3) - 1;
+            }
+        }
+        return imageData;
+    };
+    
+    // Override toDataURL
+    HTMLCanvasElement.prototype.toDataURL = function(...args) {
+        console.log('🛡️ Canvas toDataURL fingerprinting blocked');
+        privacyProtection.fingerprinting.canvasBlocked++;
+        
+        // Return modified data
+        const result = originalToDataURL.apply(this, args);
+        return result + Math.random().toString(36).substr(2, 5);
+    };
+    
+    // Override toBlob
+    HTMLCanvasElement.prototype.toBlob = function(callback, ...args) {
+        console.log('🛡️ Canvas toBlob fingerprinting blocked');
+        privacyProtection.fingerprinting.canvasBlocked++;
+        
+        return originalToBlob.call(this, callback, ...args);
+    };
+}
+
+/**
+ * Protect against WebGL fingerprinting
+ */
+function protectWebGL() {
+    const getParameter = WebGLRenderingContext.prototype.getParameter;
+    
+    WebGLRenderingContext.prototype.getParameter = function(parameter) {
+        console.log('🛡️ WebGL fingerprinting attempt blocked');
+        privacyProtection.fingerprinting.webglBlocked++;
+        
+        // Return generic values for fingerprinting parameters
+        switch (parameter) {
+            case this.RENDERER:
+                return 'Generic Renderer';
+            case this.VENDOR:
+                return 'Generic Vendor';
+            case this.VERSION:
+                return 'WebGL 1.0';
+            case this.SHADING_LANGUAGE_VERSION:
+                return 'WebGL GLSL ES 1.0';
+            default:
+                return getParameter.call(this, parameter);
+        }
+    };
+}
+
+/**
+ * Protect against Audio fingerprinting
+ */
+function protectAudioContext() {
+    if (typeof AudioContext !== 'undefined') {
+        const originalCreateAnalyser = AudioContext.prototype.createAnalyser;
+        
+        AudioContext.prototype.createAnalyser = function() {
+            console.log('🛡️ Audio fingerprinting attempt blocked');
+            privacyProtection.fingerprinting.audioBlocked++;
+            
+            const analyser = originalCreateAnalyser.call(this);
+            
+            // Override getByteFrequencyData to add noise
+            const originalGetByteFrequencyData = analyser.getByteFrequencyData;
+            analyser.getByteFrequencyData = function(array) {
+                originalGetByteFrequencyData.call(this, array);
+                // Add noise to break fingerprinting
+                for (let i = 0; i < array.length; i++) {
+                    array[i] += Math.floor(Math.random() * 3) - 1;
+                }
+            };
+            
+            return analyser;
+        };
+    }
+}
+
+/**
+ * Protect against font enumeration
+ */
+function protectFontEnumeration() {
+    // This is more complex and would involve intercepting font-related CSS/DOM operations
+    // For now, we'll just log attempts
+    console.log('🛡️ Font enumeration protection active');
+}
+
+/**
+ * Protect device information
+ */
+function protectDeviceInfo() {
+    // Override navigator properties that can be used for fingerprinting
+    const navigatorOverrides = {
+        hardwareConcurrency: 4, // Generic value
+        deviceMemory: 8, // Generic value
+        platform: 'Win32', // Generic value
+    };
+    
+    Object.keys(navigatorOverrides).forEach(prop => {
+        if (prop in navigator) {
+            try {
+                Object.defineProperty(navigator, prop, {
+                    get: () => {
+                        console.log(`🛡️ Navigator.${prop} fingerprinting blocked`);
+                        return navigatorOverrides[prop];
+                    }
+                });
+            } catch (error) {
+                console.warn(`Could not override navigator.${prop}:`, error);
+            }
+        }
+    });
+}
+
+/**
+ * Set up DOM monitoring for new tracking elements
+ */
+function setupDOMMonitoring() {
+    const observer = new MutationObserver(mutations => {
+        mutations.forEach(mutation => {
+            mutation.addedNodes.forEach(node => {
+                if (node.nodeType === Node.ELEMENT_NODE) {
+                    // Check for new tracking scripts
+                    if (node.tagName === 'SCRIPT' && node.src) {
+                        const src = node.src.toLowerCase();
+                        const trackingDomains = [
+                            'google-analytics', 'facebook.com', 'doubleclick',
+                            'googlesyndication', 'twitter.com', 'linkedin.com'
+                        ];
+                        
+                        if (trackingDomains.some(domain => src.includes(domain))) {
+                            console.log('🚫 Blocked dynamically added tracking script:', node.src);
+                            node.remove();
+                            privacyProtection.trackersBlocked++;
+                        }
+                    }
+                    
+                    // Check for new tracking pixels
+                    if (node.tagName === 'IMG' && 
+                        (node.width === 1 && node.height === 1)) {
+                        console.log('🚫 Blocked dynamically added tracking pixel');
+                        node.remove();
+                        privacyProtection.trackersBlocked++;
+                    }
+                    
+                    // Check for social widgets in added nodes
+                    if (PROTECTION_CONFIG.removeSocialWidgets && isTrackingWidget(node)) {
+                        console.log('🚫 Removed dynamically added social widget');
+                        node.remove();
+                        privacyProtection.socialWidgetsRemoved++;
+                    }
+                }
+            });
+        });
+    });
+    
+    observer.observe(document.body, {
+        childList: true,
+        subtree: true
+    });
+    
+    console.log('👀 DOM monitoring active');
+}
+
+/**
+ * Set up network request monitoring
+ */
+function setupNetworkMonitoring() {
+    // Override fetch to monitor network requests
+    const originalFetch = window.fetch;
+    
+    window.fetch = function(...args) {
+        const url = args[0];
+        
+        if (typeof url === 'string') {
+            const trackingDomains = [
+                'google-analytics.com',
+                'facebook.com',
+                'doubleclick.net',
+                'googlesyndication.com'
+            ];
+            
+            if (trackingDomains.some(domain => url.includes(domain))) {
+                console.log('🚫 Blocked tracking request:', url);
+                privacyProtection.trackersBlocked++;
+                
+                // Return empty response
+                return Promise.resolve(new Response('', { status: 204 }));
+            }
+        }
+        
+        return originalFetch.apply(this, args);
+    };
+    
+    console.log('🌐 Network monitoring active');
+}
+
+/**
+ * Perform periodic privacy scan
+ */
+function performPeriodicScan() {
+    if (!privacyProtection.isActive) return;
+    
+    console.log('🔍 Performing periodic privacy scan...');
+    
+    // Re-scan for new tracking elements
+    blockTrackingPixels();
+    
+    if (PROTECTION_CONFIG.removeSocialWidgets) {
+        removeSocialWidgets();
+    }
+    
+    privacyProtection.lastScan = new Date().toISOString();
+    
+    // Report updated statistics
+    reportStatus();
+}
+
+/**
+ * Report status to background script
+ */
+function reportStatus() {
+    chrome.runtime.sendMessage({
+        type: 'contentScriptStatus',
+        data: {
+            url: window.location.href,
+            protection: privacyProtection,
+            timestamp: new Date().toISOString()
+        }
+    }).catch(error => {
+        // Extension context might be invalidated
+        console.warn('Could not report status:', error);
+    });
+}
+
+/**
+ * Handle messages from popup/background
+ */
+function handleMessage(message, sender, sendResponse) {
+    console.log('📨 Content script received message:', message);
+    
+    switch (message.action) {
+        case 'getPageAnalysis':
+            sendResponse({
+                success: true,
+                analysis: analyzeCurrentPage()
+            });
+            break;
+            
+        case 'enableProtection':
+            enablePrivacyProtection();
+            sendResponse({ success: true });
+            break;
+            
+        case 'disableProtection':
+            privacyProtection.isActive = false;
+            sendResponse({ success: true });
+            break;
+            
+        case 'performCleanup':
+            performImmediateCleanup();
+            sendResponse({ success: true, stats: privacyProtection });
+            break;
+            
+        case 'getProtectionStats':
+            sendResponse({ success: true, stats: privacyProtection });
+            break;
+            
+        default:
+            sendResponse({ success: false, error: 'Unknown action' });
+    }
+}
+
+/**
+ * Analyze current page for privacy issues
+ */
+function analyzeCurrentPage() {
+    const analysis = {
+        url: window.location.href,
+        cookies: document.cookie ? document.cookie.split(';').length : 0,
+        localStorage: localStorage.length,
+        sessionStorage: sessionStorage.length,
+        scripts: document.querySelectorAll('script').length,
+        trackingScripts: 0,
+        socialWidgets: 0,
+        trackingPixels: 0,
+        riskScore: 0
+    };
+    
+    // Count tracking scripts
+    const scripts = document.querySelectorAll('script[src]');
+    const trackingDomains = [
+        'google-analytics', 'facebook.com', 'doubleclick',
+        'googlesyndication', 'twitter.com', 'linkedin.com'
+    ];
+    
+    scripts.forEach(script => {
+        if (trackingDomains.some(domain => script.src.includes(domain))) {
+            analysis.trackingScripts++;
+        }
+    });
+    
+    // Count social widgets
+    const socialSelectors = [
+        '[class*="facebook"]', '[class*="twitter"]', '[class*="linkedin"]'
+    ];
+    socialSelectors.forEach(selector => {
+        analysis.socialWidgets += document.querySelectorAll(selector).length;
+    });
+    
+    // Count tracking pixels
+    const images = document.querySelectorAll('img');
+    images.forEach(img => {
+        if (img.width === 1 && img.height === 1) {
+            analysis.trackingPixels++;
+        }
+    });
+    
+    // Calculate risk score
+    analysis.riskScore = (
+        analysis.trackingScripts * 10 +
+        analysis.socialWidgets * 5 +
+        analysis.trackingPixels * 3 +
+        Math.min(analysis.cookies * 2, 20)
+    );
+    
+    return analysis;
+}
+
+/**
+ * Perform immediate cleanup
+ */
+function performImmediateCleanup() {
+    console.log('🧹 Performing immediate cleanup...');
+    
+    blockTrackingPixels();
+    removeSocialWidgets();
+    blockTrackingScripts();
+    
+    // Clear local cookies if enabled
+    if (PROTECTION_CONFIG.clearCookiesAutomatically) {
+        try {
+            document.cookie.split(";").forEach(cookie => {
+                const eqPos = cookie.indexOf("=");
+                const name = eqPos > -1 ? cookie.substr(0, eqPos) : cookie;
+                document.cookie = name + "=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/";
+            });
+        } catch (error) {
+            console.warn('Could not clear cookies:', error);
+        }
+    }
+    
+    console.log('✅ Immediate cleanup completed');
+}
+
+// Initialize on page load
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', () => {
+        // Content script already initialized in IIFE
+    });
+} else {
+    // Document already loaded
+    setTimeout(() => {
+        if (privacyProtection.isActive) {
+            performPeriodicScan();
+        }
+    }, 1000);
+}
+
+console.log('Digital Footprint Eraser: content script loaded');

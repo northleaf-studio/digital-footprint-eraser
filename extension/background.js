@@ -64,7 +64,7 @@ async function handleInstallation() {
     if (EXTENSION_CONFIG.notificationEnabled) {
         chrome.notifications.create('welcome', {
             type: 'basic',
-            iconUrl: '/assets/images/icon-48x48.png',
+            iconUrl: 'icons/icon-48.png',
             title: 'Digital Footprint Eraser Installed',
             message: 'Your privacy protection is now active. Click the extension icon to get started.',
             buttons: [
@@ -239,14 +239,15 @@ async function enablePrivacyProtection() {
     setupTabProtection();
     
     privacyState.isActive = true;
-    await updateBadge('🛡️', '#22c55e');
+    await updateBadge('on', '#22c55e');
 }
 
 async function disablePrivacyProtection() {
     console.log('🔓 Disabling privacy protection...');
     
     privacyState.isActive = false;
-    await updateBadge('⚠️', '#f59e0b');
+    await disableTrackingProtectionRules();
+    await updateBadge('off', '#f59e0b');
 }
 
 async function togglePrivacyProtection() {
@@ -272,7 +273,8 @@ async function performQuickCleanup() {
             historyCleared: false
         };
         
-        // Clear cookies for tracking domains
+        // Clear cookies for known ad and analytics domains only.
+        // Social sites are left alone so people are not signed out of them.
         const trackingDomains = await getTrackingDomains();
         for (const domain of trackingDomains) {
             const cookies = await chrome.cookies.getAll({ domain });
@@ -408,15 +410,19 @@ chrome.alarms.onAlarm.addListener(async (alarm) => {
 /**
  * Cookie Monitoring
  */
+let cookieMonitoringStarted = false;
+let tabProtectionStarted = false;
+
 function setupCookieMonitoring() {
-    if (!chrome.cookies.onChanged) return;
+    if (!chrome.cookies.onChanged || cookieMonitoringStarted) return;
+    cookieMonitoringStarted = true;
     
     chrome.cookies.onChanged.addListener((changeInfo) => {
         if (!changeInfo.removed && changeInfo.cookie) {
             const cookie = changeInfo.cookie;
             
             // Check if cookie is from tracking domain
-            const trackingDomains = ['doubleclick.net', 'google-analytics.com', 'facebook.com'];
+            const trackingDomains = ['doubleclick.net', 'google-analytics.com', 'googlesyndication.com'];
             
             if (trackingDomains.some(domain => cookie.domain.includes(domain))) {
                 console.log('🍪 Tracking cookie detected:', cookie.domain);
@@ -440,13 +446,14 @@ function setupCookieMonitoring() {
  * Tab Protection
  */
 function setupTabProtection() {
+    if (tabProtectionStarted) return;
+    tabProtectionStarted = true;
     chrome.tabs.onUpdated.addListener((tabId, changeInfo, tab) => {
         if (changeInfo.status === 'complete' && tab.url) {
-            // Check if tab needs protection
+            // The content script is already declared in the manifest, so it is
+            // not injected a second time here (that caused duplicate-declaration errors).
             if (shouldProtectTab(tab.url)) {
                 privacyState.protectedTabs.add(tabId);
-                // Inject privacy protection content script
-                injectPrivacyProtection(tabId);
             }
         }
     });
@@ -469,7 +476,7 @@ function showNotification(title, message, buttons = []) {
     
     chrome.notifications.create({
         type: 'basic',
-        iconUrl: '/assets/images/icon-48x48.png',
+        iconUrl: 'icons/icon-48.png',
         title,
         message,
         buttons
@@ -482,9 +489,6 @@ async function getTrackingDomains() {
         'doubleclick.net',
         'googlesyndication.com',
         'google-analytics.com',
-        'facebook.com',
-        'twitter.com',
-        'linkedin.com',
         'outbrain.com',
         'taboola.com',
         'criteo.com',
@@ -508,7 +512,7 @@ async function injectPrivacyProtection(tabId) {
     try {
         await chrome.scripting.executeScript({
             target: { tabId },
-            files: ['extension/content.js']
+            files: ['content.js']
         });
     } catch (error) {
         console.warn('Could not inject privacy protection:', error);
@@ -516,8 +520,20 @@ async function injectPrivacyProtection(tabId) {
 }
 
 async function updateTrackingProtectionRules() {
-    // This would update the declarative net request rules
-    // Implementation depends on rules.json file
+    // Turn the static tracker-blocking rules in rules.json on.
+    try {
+        await chrome.declarativeNetRequest.updateEnabledRulesets({ enableRulesetIds: ['privacy_rules'] });
+    } catch (error) {
+        console.warn('Could not enable tracker rules:', error);
+    }
+}
+
+async function disableTrackingProtectionRules() {
+    try {
+        await chrome.declarativeNetRequest.updateEnabledRulesets({ disableRulesetIds: ['privacy_rules'] });
+    } catch (error) {
+        console.warn('Could not disable tracker rules:', error);
+    }
 }
 
 async function enableEnhancedProtection(tabId) {
@@ -556,6 +572,102 @@ async function enableEnhancedProtection(tabId) {
     }
 }
 
+/**
+ * Messages from the popup, options page and content scripts.
+ * Before this handler existed, every popup button failed because nothing answered.
+ */
+async function clearCookiesForDomain(domain) {
+    if (!domain) return 0;
+    const base = domain.replace(/^www\./, '');
+    const cookies = await chrome.cookies.getAll({ domain: base });
+    let removed = 0;
+    for (const cookie of cookies) {
+        const host = cookie.domain.startsWith('.') ? cookie.domain.slice(1) : cookie.domain;
+        try {
+            await chrome.cookies.remove({
+                url: `http${cookie.secure ? 's' : ''}://${host}${cookie.path}`,
+                name: cookie.name,
+                storeId: cookie.storeId
+            });
+            removed++;
+        } catch (error) {
+            console.warn('Could not remove cookie:', cookie.name, error);
+        }
+    }
+    return removed;
+}
+
+async function removeTrackersOnTab(tabId) {
+    if (!tabId) return 0;
+    const results = await chrome.scripting.executeScript({
+        target: { tabId },
+        func: () => {
+            const trackingDomains = [
+                'google-analytics.com', 'googletagmanager.com', 'googlesyndication.com',
+                'doubleclick.net', 'connect.facebook.net', 'facebook.com/tr',
+                'outbrain.com', 'taboola.com', 'criteo.com', 'amazon-adsystem.com',
+                'quantserve.com', 'scorecardresearch.com'
+            ];
+            let removed = 0;
+            document.querySelectorAll('script[src], img[src], iframe[src]').forEach(el => {
+                const src = (el.getAttribute('src') || '').toLowerCase();
+                if (trackingDomains.some(d => src.includes(d))) {
+                    el.remove();
+                    removed++;
+                }
+            });
+            return removed;
+        }
+    });
+    return (results && results[0] && results[0].result) || 0;
+}
+
+chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
+    const action = message && (message.action || message.type);
+
+    const respond = (promise) => {
+        promise
+            .then(result => sendResponse(Object.assign({ success: true }, result)))
+            .catch(error => sendResponse({ success: false, error: String(error && error.message || error) }));
+        return true; // keep the channel open for the async answer
+    };
+
+    switch (action) {
+        case 'performQuickCleanup':
+            return respond(performQuickCleanup().then(results => ({ results })));
+        case 'clearCookies':
+            return respond(clearCookiesForDomain(message.domain).then(cookiesCleared => {
+                privacyState.cookiesBlocked += cookiesCleared;
+                return { cookiesCleared };
+            }));
+        case 'blockTrackers':
+            return respond(removeTrackersOnTab(message.tabId).then(trackersBlocked => {
+                privacyState.trackersBlocked += trackersBlocked;
+                return { trackersBlocked };
+            }));
+        case 'toggleProtection':
+            return respond((message.enabled ? enablePrivacyProtection() : disablePrivacyProtection())
+                .then(() => chrome.storage.sync.set({ privacyProtectionEnabled: !!message.enabled }))
+                .then(() => ({ enabled: !!message.enabled })));
+        case 'getTabAnalysis':
+            return respond(Promise.resolve({
+                trackersBlocked: privacyState.trackersBlocked,
+                cookiesBlocked: privacyState.cookiesBlocked,
+                lastCleanup: privacyState.lastCleanup
+            }));
+        case 'settingsUpdated':
+            return respond(initializeExtension().then(() => ({})));
+        case 'contentScriptStatus':
+            if (message.data && message.data.protection) {
+                privacyState.trackersBlocked = Math.max(privacyState.trackersBlocked, message.data.protection.trackersBlocked || 0);
+            }
+            sendResponse({ success: true });
+            return false;
+        default:
+            return false;
+    }
+});
+
 // Notification click handler
 chrome.notifications.onClicked.addListener((notificationId) => {
     if (notificationId === 'welcome') {
@@ -577,7 +689,4 @@ chrome.notifications.onButtonClicked.addListener((notificationId, buttonIndex) =
     }
 });
 
-console.log('🔐 Digital Footprint Eraser: Background script loaded');
-console.log('🛡️ Privacy protection: Ready');
-console.log('🧹 Cleanup functions: Available');
-console.log('📱 Extension features: Initialized');
+console.log('Digital Footprint Eraser: background script loaded');

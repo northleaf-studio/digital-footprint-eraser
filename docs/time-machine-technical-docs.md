@@ -1,5 +1,7 @@
 # Time Machine Erasure Technical Documentation
 
+> **Status note:** This document describes plans and design ideas. It is not a description of what the code does today, and figures, certifications or compliance claims in it are not verified. See README.md for what currently works.
+
 ## System Architecture
 
 ### Overview
@@ -411,7 +413,7 @@ Response: {"removal_id": "uuid", "estimated_completion": "30_days"}
 
 **Q4 2025**:
 - AI model unlearning requests
-- Quantum-resistant encryption
+- encryption
 - Satellite imagery anonymization
 
 ---
