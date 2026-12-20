@@ -343,7 +343,7 @@ Your contributions make DigitalShield Pro better for everyone. Whether you're:
 
 ## 📄 **License**
 
-By contributing, you agree that your contributions will be licensed under the MIT License.
+This project is proprietary to Northleaf Studio. Outside contributions are accepted only with prior written agreement, and by contributing you agree that Northleaf Studio owns the rights to your contribution.
 
 ---
 

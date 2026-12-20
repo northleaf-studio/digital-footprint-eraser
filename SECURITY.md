@@ -19,7 +19,7 @@ DigitalShield Pro is built with security as the primary concern. This document o
 - **No Cookies Set**: Website doesn't create tracking cookies
 - **No Local Storage Abuse**: Tools clear storage, don't populate it
 - **Temporary Analysis**: No data persistence across sessions
-- **Open Source Transparency**: Full code visibility for auditing
+- **Code Visibility**: Source is visible in the repository for review (proprietary, all rights reserved)
 
 ### **Code Security**
 - **Input Validation**: All user inputs sanitized and validated
@@ -114,7 +114,7 @@ User Browser
 ### **Zero Trust Model**
 - **No Server Communication**: Eliminates server-side attack vectors
 - **No User Data Collection**: Privacy by design
-- **Open Source**: Full transparency for security auditing
+- **Visible Source**: Code can be reviewed for security auditing
 - **Minimal Dependencies**: Reduced attack surface
 
 ---
@@ -141,7 +141,7 @@ User Browser
 We appreciate security researchers who help improve DigitalShield Pro's security:
 
 - **Responsible Disclosure**: Credits for ethical vulnerability reporting
-- **Security Community**: Open source security principles
+- **Security Community**: Responsible disclosure welcome
 - **Privacy Advocates**: Guidance on privacy-first design
 
 ---

@@ -325,7 +325,7 @@ Each failed category adds one risk factor:
 ### What's Safe
 ✅ All processing happens locally in your browser  
 ✅ No data transmitted to external servers  
-✅ Open source code available for inspection  
+✅ Source code visible for review  
 ✅ No registration or accounts required
 
 ### Potential Limitations

@@ -341,4 +341,4 @@ kubectl apply -f k8s-deployment/
 
 **Live Demo**: [https://northleaf-studio.github.io/digital-footprint-eraser/](https://northleaf-studio.github.io/digital-footprint-eraser/)
 
-**Classification**: Open Source - Enterprise Ready - Production Deployment Verified
+**Classification**: Proprietary, Northleaf Studio

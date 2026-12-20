@@ -55,7 +55,7 @@ This confirms every JavaScript file parses. The same check, a secret scan and a 
 
 ## Notes on the docs folder
 
-Files in `docs/`, `EXECUTIVE-BRIEFING.md`, `LICENSE-ENTERPRISE.md` and the other planning notes describe ideas and designs, not what the code does today. Where they disagree with this README, this README describes the current build.
+Files in `docs/`, `EXECUTIVE-BRIEFING.md` and the other planning notes describe ideas and designs, not what the code does today. Where they disagree with this README, this README describes the current build.
 
 ## Privacy
 
@@ -63,4 +63,4 @@ The site has no analytics or tracking scripts. Password checks run on your devic
 
 ## License
 
-MIT. See `LICENSE`.
+Proprietary. Copyright Northleaf Studio, all rights reserved. See `LICENSE`. The code is visible in this repository, but no one may use, copy or redistribute it without written permission.

@@ -137,7 +137,7 @@ Your repository should contain these files:
 digital-footprint-eraser/
 ├── index.html                 # Main application file
 ├── README.md                  # Project documentation
-├── LICENSE                    # MIT License
+├── LICENSE                    # Proprietary, all rights reserved
 ├── .gitignore                # Git exclusions
 ├── SECURITY.md               # Security policy
 ├── CONTRIBUTING.md           # Contribution guidelines
